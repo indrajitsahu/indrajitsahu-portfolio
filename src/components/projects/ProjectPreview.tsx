@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, Database, Mail, Puzzle, Server, Sparkles, Waves } from "lucide-react";
+import { ArrowRight, Check, Database, Mail, Puzzle, Server, Sparkles, Waves } from "lucide-react";
 import type { FeaturedProject } from "@/data/portfolio";
 import { accentFill } from "@/lib/accent";
 
@@ -54,6 +54,60 @@ function Pipeline() {
                 whileInView={{ width }}
                 viewport={view}
                 transition={{ duration: 1.1, delay: 0.2 + i * 0.25, ease: [0.16, 1, 0.3, 1] }}
+              />
+            </span>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function Modernize() {
+  const upgrades = [
+    ["Legacy ASP.NET", "ASP.NET Core"],
+    ["Telerik UI", "React components"],
+    ["Sync calls", "Redis + async"],
+  ];
+  const bars = [
+    { label: "Before", width: "100%", fill: "bg-white/25" },
+    { label: "After", width: "30%", fill: "bg-red" },
+  ];
+  return (
+    <>
+      <div className="space-y-2">
+        {upgrades.map(([from, to], i) => (
+          <motion.div
+            key={from}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={view}
+            transition={{ delay: 0.15 + i * 0.14 }}
+            className="grid grid-cols-[1fr_auto_1.2fr] items-center gap-2 text-xs"
+          >
+            <span className="rounded-lg border border-dashed border-white/20 px-2.5 py-2.5 text-muted">
+              {from}
+            </span>
+            <ArrowRight className="size-4 text-red" />
+            <span className="flex items-center justify-between gap-2 rounded-lg bg-raised px-2.5 py-2.5 font-semibold">
+              {to}
+              <Check className="size-3.5 shrink-0 text-red" strokeWidth={3} />
+            </span>
+          </motion.div>
+        ))}
+      </div>
+      <div className="mt-5 space-y-2.5">
+        <p className="text-[11px] text-muted">Manual upgrade effort</p>
+        {bars.map(({ label, width, fill }, i) => (
+          <div key={label} className="flex items-center gap-3 text-[11px]">
+            <span className="w-10 text-white/80">{label}</span>
+            <span className="h-3 flex-1 rounded-full bg-white/5">
+              <motion.span
+                className={`block h-full rounded-full ${fill}`}
+                initial={{ width: 0 }}
+                whileInView={{ width }}
+                viewport={view}
+                transition={{ duration: 1.1, delay: 0.4 + i * 0.25, ease: [0.16, 1, 0.3, 1] }}
               />
             </span>
           </div>
@@ -132,7 +186,7 @@ function Agent() {
   );
 }
 
-const previews = { pipeline: Pipeline, plugins: Plugins, agent: Agent };
+const previews = { pipeline: Pipeline, modernize: Modernize, plugins: Plugins, agent: Agent };
 
 /** Illustrated, code-only mockup. Add a new one by extending `previews`. */
 export function ProjectPreview({ project }: { project: FeaturedProject }) {
@@ -142,7 +196,7 @@ export function ProjectPreview({ project }: { project: FeaturedProject }) {
       aria-hidden
       className={`grid h-full min-h-64 place-items-center overflow-hidden rounded-xl p-4 sm:p-5 ${accentFill[project.accent]}`}
     >
-      <div className="w-full max-w-sm rounded-2xl bg-ink p-4 text-white shadow-2xl shadow-black/40 transition-transform duration-500 ease-out-expo group-hover/arrow:-translate-y-1.5">
+      <div className="w-full max-w-[25rem] rounded-2xl bg-ink p-5 text-white shadow-2xl shadow-black/40 transition-transform duration-500 ease-out-expo group-hover/arrow:-translate-y-1.5">
         <Preview />
       </div>
     </div>

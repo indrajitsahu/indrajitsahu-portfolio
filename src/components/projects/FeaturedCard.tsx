@@ -2,40 +2,66 @@
 
 import { Arrow } from "@/components/ui/Arrow";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import type { FeaturedProject } from "@/data/portfolio";
+import { categoryLabels, type FeaturedProject } from "@/data/portfolio";
 import { accentText } from "@/lib/accent";
 import { ProjectPreview } from "./ProjectPreview";
 
-export function FeaturedCard({ project, onOpen }: { project: FeaturedProject; onOpen: () => void }) {
+interface Props {
+  project: FeaturedProject;
+  index: number;
+  total: number;
+  onOpen: () => void;
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+export function FeaturedCard({ project, index, total, onOpen }: Props) {
+  const [metric] = project.metrics;
   return (
-    <SpotlightCard accent={project.accent} className="group/arrow p-2">
-      <div className="grid gap-2 @2xl:grid-cols-[1fr_1.1fr]">
-        <div className="flex flex-col p-4 sm:p-5">
-          <p className="text-sm text-muted">{project.context}</p>
-          <h3 className="display mt-2 text-[1.65rem] leading-[1.08] font-bold">
+    <SpotlightCard accent={project.accent} className="group/arrow h-full p-2">
+      <div className="grid h-full gap-2 @2xl:grid-cols-[2fr_3fr]">
+        <div className="flex min-w-0 flex-col p-4 sm:p-5">
+          <div className="flex items-center justify-between gap-3">
+            <span className="font-mono text-xs text-muted">
+              {pad(index + 1)} / {pad(total)}
+            </span>
+            <span className="rounded-full border border-line bg-raised px-2.5 py-1 text-xs whitespace-nowrap">
+              {categoryLabels[project.categories[0]]}
+            </span>
+          </div>
+          <h3 className="display mt-6 text-[2rem] leading-[1.04]">{project.title}</h3>
+          <p className="mt-3 text-[15px] leading-relaxed text-muted">{project.summary}</p>
+          <ul className="mt-5 mb-7 flex flex-wrap gap-1.5">
+            {project.tags.slice(0, 4).map((tag) => (
+              <li
+                key={tag}
+                className="rounded-full border border-line bg-raised px-2.5 py-1 font-mono text-[11px]"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-auto flex items-end justify-between gap-3">
+            <p>
+              <span className={`display block text-[2.5rem] leading-none ${accentText[project.accent]}`}>
+                {metric.value}
+              </span>
+              <span className="mt-1.5 block text-xs leading-snug text-muted">{metric.label}</span>
+            </p>
+            {/* The button stays unpositioned so its ::after covers the whole card. */}
             <button
               type="button"
               aria-haspopup="dialog"
+              aria-label={`View case: ${project.title}`}
+              data-cursor="View Case ↗"
               onClick={onOpen}
-              className="text-left after:absolute after:inset-0 after:z-10 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-orange"
+              className="shrink-0 after:absolute after:inset-0 after:z-10 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-orange"
             >
-              {project.title}
+              <span className="tactile flex h-11 items-center gap-2 rounded-full bg-white pr-1.5 pl-4 text-sm font-semibold text-ink transition-transform duration-300 ease-out-expo group-active/arrow:scale-95">
+                View Case
+                <Arrow className="size-8 rounded-full bg-ink text-white" />
+              </span>
             </button>
-          </h3>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted">{project.summary}</p>
-          <dl className="mt-5 mb-6 flex flex-wrap gap-x-5 gap-y-3">
-            {project.metrics.map(({ value, label }) => (
-              <div key={label} className="flex flex-col-reverse">
-                <dt className="text-xs text-muted">{label}</dt>
-                <dd className={`display text-xl font-bold ${accentText[project.accent]}`}>{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-auto flex items-center justify-between gap-3">
-            <p className="font-mono text-xs leading-relaxed text-muted">
-              {project.tags.slice(0, 3).join(" / ")}
-            </p>
-            <Arrow className="size-10 rounded-full bg-white text-ink transition-colors group-hover/arrow:bg-orange" />
           </div>
         </div>
         <ProjectPreview project={project} />

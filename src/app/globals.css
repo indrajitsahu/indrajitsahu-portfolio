@@ -225,3 +225,28 @@ html[data-intro="seen"] .preloader {
 .custom-cursor :not(input, textarea, select) {
   cursor: none !important;
 }
+
+/* Project cards: a plain list by default, a pinned stack when there is room. */
+.stack-card-shade {
+  display: none;
+}
+
+@container (width >= 42rem) {
+  .stack-card {
+    height: 29rem;
+  }
+
+  @media (height >= 640px) {
+    .stack-card {
+      position: sticky;
+    }
+
+    .stack-card-body {
+      transform: scale(var(--stack-scale));
+    }
+
+    .stack-card-shade {
+      display: block;
+    }
+  }
+}

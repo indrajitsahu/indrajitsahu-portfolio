@@ -18,7 +18,10 @@ All content lives in `src/data/portfolio.ts`.
 | Photo | Save it as `public/images/profile.jpg`, set `profile.photo` to `/images/profile.jpg` |
 | Resume | Replace `public/resume.pdf` |
 | Social links | `socials` |
-| Years of experience | `profile.yearsOfExperience`, the hero stat, and `site.description` |
+| Years of experience | Automatic, counted from `experienceStartDate` |
+| GitHub achievements | `githubAchievements` |
+| Footer note | `footer.doodle` |
+| Cursor label | `data-cursor="..."` on an element, or the `cursor` prop on `Button` |
 | Featured project | Add to `featuredProjects` (previews live in `src/components/projects/ProjectPreview.tsx`) |
 | Hidden GitHub repos | `githubSettings.exclude` |
 | Contact form | Set `contact.formEndpoint` to a Formspree URL to send directly instead of via mailto |

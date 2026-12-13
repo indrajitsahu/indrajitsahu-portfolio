@@ -2,8 +2,9 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
-import { FeaturedCard } from "@/components/projects/FeaturedCard";
+import { GithubAchievements } from "@/components/projects/GithubAchievements";
 import { ProjectDrawer } from "@/components/projects/ProjectDrawer";
+import { ProjectStack } from "@/components/projects/ProjectStack";
 import { RepoCard } from "@/components/projects/RepoCard";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -96,15 +97,19 @@ export function Projects({ repos, live }: RepoResult) {
         </div>
       </Reveal>
 
-      <div className="relative mt-6 grid gap-5">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {selected.featured.map((project) => (
-            <motion.div key={project.id} data-reveal {...item}>
-              <FeaturedCard project={project} onOpen={() => setOpen(project)} />
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </div>
+      {selected.featured.length > 0 && (
+        // Keyed so each filter starts a fresh stack with its own scroll range.
+        <motion.div
+          key={filter}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4 }}
+          data-reveal
+          className="mt-6"
+        >
+          <ProjectStack projects={selected.featured} onOpen={setOpen} />
+        </motion.div>
+      )}
 
       {selected.repos.length > 0 && (
         <motion.div layout="position" className={selected.featured.length ? "mt-12" : ""}>
@@ -115,6 +120,11 @@ export function Projects({ repos, live }: RepoResult) {
               {live ? "Live, synced hourly" : "Showing saved copy"}
             </p>
           </div>
+          {filter !== "ai-fullstack" && filter !== "backend-cloud" && (
+            <div className="mb-5">
+              <GithubAchievements />
+            </div>
+          )}
           <div className="relative grid gap-4 sm:grid-cols-2">
             <AnimatePresence mode="popLayout" initial={false}>
               {visibleRepos.map((repo) => (
@@ -134,6 +144,7 @@ export function Projects({ repos, live }: RepoResult) {
               variant="outline"
               href={`https://github.com/${githubSettings.username}`}
               external
+              cursor="GitHub ↗"
               arrow="diagonal"
             >
               GitHub profile

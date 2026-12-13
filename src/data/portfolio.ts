@@ -16,6 +16,11 @@ export type Accent = "orange" | "green" | "purple" | "red";
 
 export type ProjectCategory = "ai-fullstack" | "backend-cloud";
 
+export const categoryLabels: Record<ProjectCategory, string> = {
+  "ai-fullstack": "AI & Full-Stack",
+  "backend-cloud": "Backend & Cloud",
+};
+
 export type SocialKind = "linkedin" | "github" | "x" | "instagram" | "email";
 
 export interface Social {
@@ -28,11 +33,13 @@ export interface FeaturedProject {
   id: string;
   title: string;
   context: string;
+  /** Shown on the card; keep it to about 80 characters. */
   summary: string;
   accent: Accent;
   categories: ProjectCategory[];
   /** Which illustrated preview to show. See components/projects/ProjectPreview.tsx */
-  preview: "pipeline" | "plugins" | "agent";
+  preview: "pipeline" | "modernize" | "plugins" | "agent";
+  /** The first metric is the large one on the card. */
   metrics: { value: string; label: string }[];
   tags: string[];
   problem: string;
@@ -169,7 +176,7 @@ export const featuredProjects: FeaturedProject[] = [
     title: "Azure Databricks Migration",
     context: "Odessa Technologies",
     summary:
-      "Moved complex on-prem processing jobs to Azure Databricks with Delta Lake ETL workflows.",
+      "On-prem processing jobs moved to Azure Databricks and Delta Lake.",
     accent: "green",
     categories: ["backend-cloud"],
     preview: "pipeline",
@@ -193,17 +200,43 @@ export const featuredProjects: FeaturedProject[] = [
     ],
   },
   {
+    id: "legacy-modernization",
+    title: "Legacy .NET Modernization",
+    context: "Ascendion for Pearson",
+    summary: "Legacy ASP.NET apps upgraded with an LLM-driven automation layer.",
+    accent: "red",
+    categories: ["ai-fullstack", "backend-cloud"],
+    preview: "modernize",
+    metrics: [
+      { value: "70%", label: "less manual upgrade effort" },
+      { value: "60%", label: "faster backend" },
+    ],
+    tags: ["ASP.NET Core", "LLM Automation", "Redis", "React.js", "Azure"],
+    problem:
+      "Business-critical .NET applications relied on legacy frameworks, conflicting NuGet packages and complex Telerik UI dependencies. They needed upgrading without disturbing the workflows built on them.",
+    architecture: [
+      "Engineered an LLM-driven automation layer for the upgrades, with prompt engineering, guardrails and decision workflows.",
+      "Re-engineered Telerik UI dependencies into lightweight ASP.NET user controls, custom JS/CSS and reusable React.js components.",
+      "Added Redis caching, async processing and background services to cut high-load API latency.",
+    ],
+    impact: [
+      "70% less manual upgrade effort.",
+      "60% better backend performance.",
+      "Business-critical workflows preserved through the framework upgrades.",
+    ],
+  },
+  {
     id: "plugin-architecture",
     title: "Plugin Architecture Suite",
     context: "Odessa Technologies",
     summary:
-      "Modular .NET Core backend plugins for client- and region-specific automated taxation logic.",
+      "Modular .NET Core plugins that automate regional tax logic.",
     accent: "orange",
     categories: ["backend-cloud"],
     preview: "plugins",
     metrics: [
-      { value: "Modular", label: "client and region rules" },
       { value: "TDD", label: "with regression coverage" },
+      { value: "Modular", label: "client and region rules" },
     ],
     tags: [".NET Core", "C#", "Plugin Architecture", "TDD", "SQL Server"],
     problem:
@@ -224,7 +257,7 @@ export const featuredProjects: FeaturedProject[] = [
     title: "ReMailer - B2C AI Emailer",
     context: "Personal project",
     summary:
-      "Subscription renewal engine that runs email campaigns from natural-language prompts through an MCP server.",
+      "Renewal email campaigns started from a plain-English prompt.",
     accent: "purple",
     categories: ["ai-fullstack"],
     preview: "agent",
@@ -258,6 +291,37 @@ export const githubSettings = {
   /** Repos shown before "Show all". */
   initialCount: 6,
 };
+
+/** Badges shown above the repos. Earned ones are listed at github.com/<username>?tab=achievements */
+export const githubAchievements: {
+  name: string;
+  tier: string;
+  description: string;
+  icon: "pull-request" | "zap" | "star";
+  accent: Accent;
+}[] = [
+  {
+    name: "Pull Shark",
+    tier: "Tier 1",
+    description: "Opened pull requests that were merged.",
+    icon: "pull-request",
+    accent: "purple",
+  },
+  {
+    name: "YOLO",
+    tier: "Earned",
+    description: "Merged a pull request without a review.",
+    icon: "zap",
+    accent: "orange",
+  },
+  {
+    name: "Starstruck",
+    tier: "Tier 1",
+    description: "Created a repository that earned 16 stars.",
+    icon: "star",
+    accent: "green",
+  },
+];
 
 export const experience: Experience[] = [
   {
@@ -430,6 +494,11 @@ export const contact = {
   formEndpoint: "",
 };
 
+export const footer = {
+  /** Handwritten note above the giant name. A heart is drawn between the two parts. */
+  doodle: { before: "crafted with", after: "& caffeine" },
+};
+
 export const navItems = [
   { id: "home", label: "Home" },
   { id: "projects", label: "Projects" },
@@ -440,8 +509,3 @@ export const navItems = [
 ] as const;
 
 export type SectionId = (typeof navItems)[number]["id"];
-export const footer = {
-  /** Handwritten note above the giant name. A heart is drawn between the two parts. */
-  doodle: { before: "crafted with", after: "& caffeine" },
-};
-
