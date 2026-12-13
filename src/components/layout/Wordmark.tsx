@@ -93,7 +93,7 @@ export function Wordmark({ text }: { text: string }) {
       aria-hidden
       onPointerMove={track}
       onPointerLeave={() => aim.current(null)}
-      className="relative mt-[-2cqw] overflow-hidden font-flex text-[27cqw] leading-[1.22] whitespace-nowrap select-none"
+      className="relative mt-2 mb-6 overflow-hidden font-flex text-[22cqw] leading-[0.8] whitespace-nowrap select-none"
     >
       <span ref={line} className="relative inline-block origin-left align-top">
         {text.split("").map((char, i) => (

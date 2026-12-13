@@ -16,7 +16,7 @@ const pen = {
 
 function Doodle() {
   return (
-    <div className="pointer-events-none relative mx-auto mt-12 w-fit -rotate-3 sm:mt-16">
+    <div className="pointer-events-none relative z-10 mx-auto mt-10 w-fit -rotate-3 sm:mt-12">
       <p className="flex items-center gap-2.5 font-hand text-[clamp(1.9rem,4cqw,3.25rem)] leading-none font-bold">
         {footer.doodle.before}
         <svg {...pen} viewBox="0 0 40 36" className="w-[0.85em] -rotate-6 text-red">
@@ -28,10 +28,7 @@ function Doodle() {
         <span className="sr-only">love</span>
         {footer.doodle.after}
       </p>
-      <svg {...pen} viewBox="0 0 320 16" className="mt-2 w-full text-orange">
-        <path d="M4 10C22 2 34 15 52 8S84 2 102 9 136 14 154 7 188 3 206 9 240 14 258 7 294 4 316 9" />
-      </svg>
-      <svg {...pen} viewBox="0 0 60 70" className="absolute top-[60%] -right-20 hidden w-14 text-orange sm:block">
+      <svg {...pen} viewBox="0 0 60 70" className="absolute top-[50%] left-full ml-1 w-9 text-orange sm:w-[clamp(3rem,4.5cqw,4.5rem)]">
         <path d="M6 6C34 2 54 18 40 34 32 43 22 34 31 28 44 20 52 44 36 62" />
         <path d="M34 46 35 63 52 57" />
       </svg>
@@ -60,7 +57,7 @@ export function Footer() {
         </Button>
       </div>
       <Doodle />
-      <Wordmark text={profile.firstName} />
+      <Wordmark text={profile.firstName.toUpperCase()} />
     </footer>
   );
 }
