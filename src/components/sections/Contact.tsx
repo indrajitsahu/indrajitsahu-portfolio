@@ -114,19 +114,20 @@ export function Contact({ profile, socials, resume }: Props) {
           onChange={() => done && setStatus("idle")}
           className="rounded-2xl border border-line bg-surface p-5 sm:p-6"
         >
+          {/* Form-filler extensions add attributes to fields before React loads, hence suppressHydrationWarning. */}
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="grid gap-2 text-sm font-medium">
               Name
-              <input name="name" autoComplete="name" required className={field} />
+              <input name="name" autoComplete="name" required suppressHydrationWarning className={field} />
             </label>
             <label className="grid gap-2 text-sm font-medium">
               Email
-              <input name="email" type="email" autoComplete="email" required className={field} />
+              <input name="email" type="email" autoComplete="email" required suppressHydrationWarning className={field} />
             </label>
           </div>
           <label className="mt-5 grid gap-2 text-sm font-medium">
             Message
-            <textarea name="message" rows={5} required className={`${field} resize-y`} />
+            <textarea name="message" rows={5} required suppressHydrationWarning className={`${field} resize-y`} />
           </label>
           <div className="mt-5 flex flex-wrap items-center gap-4">
             <Button type="submit" arrow="right" cursor="send" cursorColor="orange" disabled={status === "sending"}>
