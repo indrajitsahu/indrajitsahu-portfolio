@@ -444,3 +444,8 @@ export const navItems = [
 ] as const;
 
 export type SectionId = (typeof navItems)[number]["id"];
+export const footer = {
+  /** Handwritten note above the giant name. A heart is drawn between the two parts. */
+  doodle: { before: "crafted with", after: "& caffeine" },
+};
+

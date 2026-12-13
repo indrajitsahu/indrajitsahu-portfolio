@@ -23,6 +23,8 @@
   --font-sans: var(--font-inter);
   --font-display: var(--font-jakarta);
   --font-mono: var(--font-jetbrains);
+  --font-flex: var(--font-roboto-flex);
+  --font-hand: var(--font-caveat);
 }
 
 @layer base {
