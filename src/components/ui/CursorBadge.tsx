@@ -52,7 +52,7 @@ export const badgeColors: Record<CursorColor, { fill: string; ink: string; ring:
 export const badgeShape = (type: CursorType) => ({
   width: type === "hello" ? 92 : 48,
   height: 48,
-  borderRadius: type === "send" ? 14 : 24,
+  borderRadius: 24,
 });
 
 /** Reads data-cursor-type and data-cursor-color from the closest marked element. */
