@@ -5,28 +5,28 @@ import { useEffect, useRef } from "react";
 
 const GAP = 26;
 const RADIUS = 1.4;
-const PROXIMITY = 140;
-/** Furthest a dot leans toward the cursor, in px. */
-const PULL = 22;
-// Underdamped, so dots wobble once or twice on the way home.
+const PROXIMITY = 150;
+/** Furthest a dot moves away from the cursor, in px. */
+const PUSH = 8;
+/** Extra size at the top of the dome: 0.55 is 1.55x. */
+const GROWTH = 0.55;
+// Slightly underdamped: one soft settle on the way home.
 const STIFFNESS = 180;
-const DAMPING = 11;
+const DAMPING = 16;
 
 const WAVE_SPEED = 750;
 const WAVE_REACH = 320;
 const WAVE_BAND = 36;
 const WAVE_FORCE = 3200;
 
-const REST = [31, 31, 38];
-const ORANGE = [255, 94, 26];
-const WHITE = [255, 255, 255];
+const ALPHA = 0.85;
+const REST = [27, 27, 34];
+/** #2E2E3A with an 18% tint of the site orange. */
+const RAISED = [84, 55, 52];
 
-const mix = (from: number[], to: number[], t: number) => from.map((c, i) => Math.round(c + (to[i] - c) * t));
-
-/** Rest color, through orange, to white right under the cursor. */
 function colorAt(swell: number) {
   const t = Math.min(Math.max(swell, 0), 1);
-  return (t < 0.5 ? mix(REST, ORANGE, t * 2) : mix(ORANGE, WHITE, t * 2 - 1)).join();
+  return `rgba(${REST.map((c, i) => Math.round(c + (RAISED[i] - c) * t)).join()},${ALPHA})`;
 }
 
 interface Dot {
@@ -37,7 +37,7 @@ interface Dot {
   y: number;
   vx: number;
   vy: number;
-  /** 0 at rest, 1 at double size. */
+  /** 0 at rest, 1 at the top of the dome. */
   swell: number;
   vSwell: number;
 }
@@ -52,7 +52,7 @@ function isBackground(target: EventTarget | null) {
 }
 
 /**
- * Dots behind the public pages that lean toward the mouse and spring back.
+ * Dots behind the public pages that rise in a soft dome under the mouse and spring back.
  * Resting dots are painted once to a separate layer, and the loop stops when nothing moves.
  */
 export function InteractiveDotGrid() {
@@ -95,7 +95,7 @@ export function InteractiveDotGrid() {
       restCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
       dots = [];
-      restCtx.fillStyle = `rgba(${REST.join()},0.9)`;
+      restCtx.fillStyle = colorAt(0);
       for (let homeY = (height % GAP) / 2; homeY <= height; homeY += GAP) {
         for (let homeX = (width % GAP) / 2; homeX <= width; homeX += GAP) {
           dots.push({ homeX, homeY, x: 0, y: 0, vx: 0, vy: 0, swell: 0, vSwell: 0 });
@@ -126,12 +126,12 @@ export function InteractiveDotGrid() {
           const dy = cursor.y - dot.homeY;
           const distance = Math.hypot(dx, dy);
           if (distance < PROXIMITY) {
-            const near = 1 - distance / PROXIMITY;
-            targetSwell = near * near * (3 - 2 * near);
-            // Dots close to the cursor lean less, so they do not pile up under it.
-            const pull = Math.min(PULL * targetSwell, distance * 0.45) / (distance || 1);
-            targetX = dx * pull;
-            targetY = dy * pull;
+            const angle = (distance / PROXIMITY) * Math.PI;
+            targetSwell = (1 + Math.cos(angle)) / 2;
+            // No push at the center or the rim, most halfway: the slope of the dome.
+            const push = (PUSH * Math.sin(angle)) / (distance || 1);
+            targetX = -dx * push;
+            targetY = -dy * push;
           }
         }
         for (const wave of waves) {
@@ -176,17 +176,9 @@ export function InteractiveDotGrid() {
       for (const dot of awake) {
         const x = dot.homeX + dot.x;
         const y = dot.homeY + dot.y;
-        const radius = RADIUS * (1 + Math.max(dot.swell, -0.4));
-        const color = colorAt(dot.swell);
-        if (dot.swell > 0.15) {
-          ctx.fillStyle = `rgba(${color},${0.14 * Math.min(dot.swell, 1)})`;
-          ctx.beginPath();
-          ctx.arc(x, y, radius * 2.6, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.fillStyle = `rgba(${color},0.9)`;
+        ctx.fillStyle = colorAt(dot.swell);
         ctx.beginPath();
-        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.arc(x, y, RADIUS * (1 + GROWTH * Math.max(dot.swell, 0)), 0, Math.PI * 2);
         ctx.fill();
       }
 
