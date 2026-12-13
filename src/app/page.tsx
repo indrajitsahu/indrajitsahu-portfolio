@@ -53,7 +53,7 @@ export default async function Home() {
           <Contact />
         </main>
       </div>
-      <Footer />
+      <Footer year={new Date().getFullYear()} />
     </>
   );
 }

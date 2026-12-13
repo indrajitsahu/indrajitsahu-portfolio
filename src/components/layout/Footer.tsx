@@ -1,8 +1,10 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { footer, profile } from "@/data/portfolio";
+import { footer, legal, profile, type LegalDoc } from "@/data/portfolio";
+import { LegalDialog } from "./LegalDialog";
 import { Wordmark } from "./Wordmark";
 
 const pen = {
@@ -36,28 +38,52 @@ function Doodle() {
   );
 }
 
-export function Footer() {
+export function Footer({ year }: { year: number }) {
   const reduced = useReducedMotion();
+  const [doc, setDoc] = useState<LegalDoc | null>(null);
+
   return (
     <footer className="@container relative overflow-hidden border-t border-line bg-page px-5 pt-6 sm:px-8">
-      {/* z-30 keeps the button above the wordmark, whose tall line box once swallowed its clicks. */}
-      <div className="relative z-30 mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 text-sm text-muted">
-        <p>
-          {profile.name}, {profile.location}
-        </p>
-        <Button
-          variant="outline"
-          arrow="up"
-          cursor="top"
-          cursorColor="white"
-          className="pointer-events-auto relative z-30"
-          onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" })}
-        >
-          Back to top
-        </Button>
+      {/* z-30 keeps the controls above the wordmark, whose box once swallowed their clicks. */}
+      <div className="relative z-30 mx-auto flex max-w-[1280px] flex-col gap-5 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1">
+          <p className="text-white">
+            {profile.name}, {profile.location}
+          </p>
+          <p>
+            © {year} {profile.name} · {profile.role}
+          </p>
+        </div>
+        <div className="flex items-center gap-2 sm:gap-4">
+          {legal.map((item) => (
+            <button
+              key={item.title}
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => setDoc(item)}
+              className="h-11 px-2 transition-colors first:-ml-2 hover:text-white"
+            >
+              {item.title}
+            </button>
+          ))}
+          <Button
+            variant="outline"
+            arrow="up"
+            cursor="top"
+            cursorColor="white"
+            className="ml-auto"
+            onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" })}
+          >
+            Back to top
+          </Button>
+        </div>
       </div>
+      <div className="mx-auto mt-6 h-px max-w-[1280px] bg-white/30" />
       <Doodle />
       <Wordmark text={profile.firstName.toUpperCase()} />
+      <AnimatePresence>
+        {doc && <LegalDialog key={doc.title} doc={doc} onClose={() => setDoc(null)} />}
+      </AnimatePresence>
     </footer>
   );
 }

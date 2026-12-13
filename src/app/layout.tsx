@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Inter, JetBrains_Mono, Plus_Jakarta_Sans, Roboto_Flex } from "next/font/google";
+import { Caveat, Inter, JetBrains_Mono, Montserrat, Plus_Jakarta_Sans } from "next/font/google";
 import { CustomCursor } from "@/components/CustomCursor";
 import { Preloader } from "@/components/Preloader";
 import { TapBadge } from "@/components/TapBadge";
@@ -12,12 +12,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 // Footer only, so these two are not preloaded.
-const flex = Roboto_Flex({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-roboto-flex",
-  preload: false,
-});
+const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", preload: false });
 const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat", preload: false });
 
 // A function, so the years of experience refresh with the page.
@@ -48,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable} ${flex.variable} ${caveat.variable}`}
+      className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable} ${montserrat.variable} ${caveat.variable}`}
       // The preloader script sets data-intro on this element before hydration.
       suppressHydrationWarning
     >

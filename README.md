@@ -21,6 +21,7 @@ All content lives in `src/data/portfolio.ts`.
 | Years of experience | Automatic, counted from `experienceStartDate` |
 | GitHub achievements | Automatic; `githubAchievements` is the fallback, `achievementDescriptions` the text |
 | Footer note | `footer.doodle` |
+| Privacy / Terms text | `legal` |
 | Cursor / tap badge | `data-cursor-type` + `data-cursor-color` on an element, or `cursor` + `cursorColor` on `Button`. Types live in `src/components/ui/CursorBadge.tsx` |
 | Featured project | Add to `featuredProjects` (previews live in `src/components/projects/ProjectPreview.tsx`) |
 | GitHub overrides | `githubSettings`: `hidden`, `pinned`, `descriptions` |

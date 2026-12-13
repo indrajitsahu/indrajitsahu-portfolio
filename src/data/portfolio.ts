@@ -488,6 +488,34 @@ export const contact = {
   formEndpoint: "",
 };
 
+export interface LegalDoc {
+  title: string;
+  paragraphs: string[];
+}
+
+/** Opened from the footer. Update Privacy if you set contact.formEndpoint or add analytics. */
+export const legal: LegalDoc[] = [
+  {
+    title: "Privacy",
+    paragraphs: [
+      "This is a personal portfolio. It has no accounts, no ads and no analytics, and it sets no tracking cookies.",
+      "The contact form does not store anything here. It opens your own email app with the message filled in, and nothing is sent until you press send there.",
+      "Your browser keeps one small flag for the current session so the intro animation plays only once. It is cleared when you close the tab.",
+      "The hosting provider may keep standard server logs, such as IP addresses, to run and protect the site. Links to LinkedIn, GitHub and other sites follow their own privacy policies.",
+      `Questions? Email ${profile.email}.`,
+    ],
+  },
+  {
+    title: "Terms",
+    paragraphs: [
+      "This site presents my work and experience for information only. I keep it accurate and current, but it comes without warranties.",
+      "The text and design are mine unless noted otherwise. Please ask before reusing them. Code in my public GitHub repositories is covered by the license in each repository.",
+      "Company and product names belong to their owners. Mentioning them describes my work and does not imply endorsement.",
+      "External links are provided for convenience. I am not responsible for their content.",
+    ],
+  },
+];
+
 export const footer = {
   /** Handwritten note above the giant name. A heart is drawn between the two parts. */
   doodle: { before: "crafted with", after: "& caffeine" },
