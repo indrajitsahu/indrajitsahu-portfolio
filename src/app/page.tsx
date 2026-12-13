@@ -17,7 +17,7 @@ const personJsonLd = {
   jobTitle: profile.role,
   url: site.url,
   address: { "@type": "PostalAddress", addressLocality: "Bangalore", addressCountry: "IN" },
-  sameAs: socials.filter((s) => !s.placeholder && s.kind !== "email").map((s) => s.href),
+  sameAs: socials.filter((s) => s.kind !== "email").map((s) => s.href),
 };
 
 export default async function Home() {

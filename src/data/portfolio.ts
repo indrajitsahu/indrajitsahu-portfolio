@@ -4,7 +4,7 @@
  * Common edits:
  *  - Photo:      drop a portrait in /public/images and change `profile.photo`
  *  - Resume:     replace /public/resume.pdf (keep the filename)
- *  - Socials:    edit `socials`; set `placeholder: false` once the URL is real
+ *  - Socials:    edit `socials`
  *  - Projects:   add an entry to `featuredProjects`
  *  - GitHub:     tune what is shown in `githubSettings`
  *  - Form:       set `contact.formEndpoint` to a Formspree URL to skip mailto
@@ -22,8 +22,6 @@ export interface Social {
   kind: SocialKind;
   label: string;
   href: string;
-  /** Placeholder links render dimmed and are not clickable. */
-  placeholder?: boolean;
 }
 
 export interface FeaturedProject {
@@ -103,19 +101,15 @@ export const socials: Social[] = [
     label: "GitHub",
     href: "https://github.com/indrajitsahu",
   },
-  // TODO: replace with your real handle, then set placeholder to false.
   {
     kind: "x",
     label: "X (Twitter)",
-    href: "https://x.com/placeholder",
-    placeholder: true,
+    href: "https://x.com/indrajitsahu30",
   },
-  // TODO: replace with your real handle, then set placeholder to false.
   {
     kind: "instagram",
     label: "Instagram",
-    href: "https://instagram.com/placeholder",
-    placeholder: true,
+    href: "https://www.instagram.com/hey.indrrr_/",
   },
   { kind: "email", label: "Email", href: "mailto:indrajit93388@gmail.com" },
 ];
