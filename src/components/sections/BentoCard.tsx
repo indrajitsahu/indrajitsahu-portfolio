@@ -55,12 +55,12 @@ function Texture({ color }: { color: string }) {
 }
 
 const shells = {
-  solid: "flex min-h-60 flex-col justify-between rounded-2xl p-5",
+  solid: "flex min-h-48 flex-col justify-between rounded-2xl p-3.5 sm:min-h-60 sm:p-5",
   glass:
-    "flex min-h-60 flex-col justify-between rounded-2xl border border-line bg-raised bg-[radial-gradient(120%_90%_at_100%_0%,color-mix(in_srgb,var(--glow)_34%,transparent),transparent_70%)] p-5",
-  split: "grid min-h-60 grid-cols-[2fr_3fr] rounded-2xl border border-line bg-surface",
+    "flex min-h-48 flex-col justify-between rounded-2xl border border-line bg-raised bg-[radial-gradient(120%_90%_at_100%_0%,color-mix(in_srgb,var(--glow)_34%,transparent),transparent_70%)] p-3.5 sm:min-h-60 sm:p-5",
+  split: "grid min-h-48 grid-rows-[4rem_1fr] rounded-2xl border border-line bg-surface sm:min-h-60 sm:grid-cols-[2fr_3fr] sm:grid-rows-1",
   minimal:
-    "flex items-center gap-4 rounded-[2rem] border border-line bg-surface p-5 transition-colors hover:border-(--glow)",
+    "flex flex-col items-start gap-3 rounded-2xl border border-line bg-surface p-3.5 sm:flex-row sm:items-center sm:gap-4 sm:rounded-[2rem] sm:p-5 transition-colors hover:border-(--glow)",
 };
 
 export function BentoCard({ card }: { card: BentoCardData }) {
@@ -69,14 +69,14 @@ export function BentoCard({ card }: { card: BentoCardData }) {
     design_preset === "solid" ? accentFill[color_preset] : ""
   }`;
   const heading = (
-    <h3 className="display max-w-[19rem] pr-4 text-[1.45rem] leading-[1.12] font-bold tracking-[-0.03em]">
+    <h3 className="display max-w-[19rem] text-base sm:pr-4 sm:text-[1.45rem] leading-[1.12] font-bold tracking-[-0.03em]">
       {title}
     </h3>
   );
-  const arrow = link_url && <Arrow className="size-9 rounded-lg border-[1.5px] border-current" />;
+  const arrow = link_url && <Arrow className="size-8 rounded-lg border-[1.5px] sm:size-9 border-current" />;
   const footer = (
-    <div className="mt-4 flex items-center justify-between gap-3">
-      <p className="font-mono text-xs font-medium">{subtitle}</p>
+    <div className="mt-3 flex items-end justify-between gap-2 sm:mt-4 sm:items-center sm:gap-3">
+      <p className="min-w-0 font-mono text-[11px] leading-snug font-medium sm:text-xs">{subtitle}</p>
       {arrow}
     </div>
   );
@@ -91,7 +91,7 @@ export function BentoCard({ card }: { card: BentoCardData }) {
           </span>
         )}
         <div className="min-w-0 flex-1">
-          <h3 className="display text-lg leading-tight font-bold tracking-[-0.03em]">{title}</h3>
+          <h3 className="display text-base leading-tight sm:text-lg font-bold tracking-[-0.03em]">{title}</h3>
           <p className="mt-1 font-mono text-xs text-muted">{subtitle}</p>
         </div>
         {link_url && <Arrow className={`size-6 ${accentText[color_preset]}`} />}
@@ -102,9 +102,9 @@ export function BentoCard({ card }: { card: BentoCardData }) {
       <>
         <div className={`relative grid place-items-center overflow-hidden ${accentFill[color_preset]}`}>
           <Texture color={color_preset} />
-          {icon && <Icon node={icon} className="relative size-12" strokeWidth={1.5} />}
+          {icon && <Icon node={icon} className="relative size-8 sm:size-12" strokeWidth={1.5} />}
         </div>
-        <div className="flex flex-col justify-between p-5">
+        <div className="flex flex-col justify-between p-3.5 sm:p-5">
           {heading}
           {footer}
         </div>
@@ -115,7 +115,7 @@ export function BentoCard({ card }: { card: BentoCardData }) {
       <>
         {design_preset === "solid" && <Texture color={color_preset} />}
         <div className={design_preset === "glass" ? accentText[color_preset] : ""}>
-          {icon && <Icon node={icon} className="relative size-9" strokeWidth={1.75} />}
+          {icon && <Icon node={icon} className="relative size-7 sm:size-9" strokeWidth={1.75} />}
         </div>
         <div className="relative">
           {heading}

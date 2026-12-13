@@ -3,6 +3,7 @@ import { Caveat, Inter, JetBrains_Mono, Montserrat, Plus_Jakarta_Sans } from "ne
 import { CustomCursor } from "@/components/CustomCursor";
 import { PageTransition } from "@/components/PageTransition";
 import { Preloader } from "@/components/Preloader";
+import { PreloaderProvider } from "@/components/PreloaderProvider";
 import { TapBadge } from "@/components/TapBadge";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { site } from "@/data/portfolio";
@@ -59,7 +60,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </noscript>
         <Preloader name={name} />
         <MotionProvider>
-          <PageTransition>{children}</PageTransition>
+          <PreloaderProvider>
+            <PageTransition>{children}</PageTransition>
+          </PreloaderProvider>
           <CustomCursor />
           <TapBadge />
         </MotionProvider>

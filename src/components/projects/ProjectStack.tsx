@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useTransform, type MotionStyle, type MotionValue } from "framer-motion";
-import { useRef, type FocusEvent } from "react";
+import { useRef, type CSSProperties, type FocusEvent } from "react";
 import type { Row } from "@/lib/content-schema";
 import { FeaturedCard } from "./FeaturedCard";
 
@@ -22,7 +22,7 @@ function StackCard({ project, index, total, progress, onOpen }: CardProps) {
   const shade = useTransform(progress, range, [0, covered ? 0.5 : 0]);
 
   return (
-    <li className="stack-card" style={{ top: `calc(5.5rem + ${index} * 1.25rem)` }}>
+    <li className="stack-card" style={{ "--index": index } as CSSProperties}>
       <motion.div
         style={{ "--stack-scale": scale } as MotionStyle}
         className="stack-card-body relative h-full origin-top"
@@ -63,7 +63,7 @@ export function ProjectStack({
     <ol
       ref={ref}
       onFocus={revealFocused}
-      className="relative flex flex-col gap-6 @2xl:after:h-16"
+      className="relative flex flex-col gap-6 after:h-8 @2xl:after:h-16"
     >
       {projects.map((project, i) => (
         <StackCard

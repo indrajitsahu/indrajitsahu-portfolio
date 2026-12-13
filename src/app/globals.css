@@ -241,27 +241,44 @@ html[data-intro="skip"] .preloader {
   cursor: none !important;
 }
 
-/* Project cards: a plain list by default, a pinned stack when there is room. */
+/* Project cards: a pinned stack, or a plain list when the screen is too short for it. */
 .stack-card-shade {
   display: none;
 }
 
+@media (height >= 530px) {
+  .stack-card {
+    position: sticky;
+    top: calc(4.5rem + var(--index) * 0.75rem);
+    height: 26rem;
+  }
+
+  .stack-card-body {
+    transform: scale(var(--stack-scale));
+  }
+
+  .stack-card-shade {
+    display: block;
+  }
+}
+
 @container (width >= 42rem) {
   .stack-card {
+    top: calc(5.5rem + var(--index) * 1.25rem);
     height: 29rem;
   }
 
-  @media (height >= 640px) {
+  @media (height < 640px) {
     .stack-card {
-      position: sticky;
+      position: static;
     }
 
     .stack-card-body {
-      transform: scale(var(--stack-scale));
+      transform: none;
     }
 
     .stack-card-shade {
-      display: block;
+      display: none;
     }
   }
 }

@@ -48,7 +48,7 @@ export default async function Home() {
         Skip to projects
       </a>
       <NavDock />
-      <div className="mx-auto grid max-w-[1280px] gap-14 px-5 pt-24 pb-28 sm:px-8 lg:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[344px_minmax(0,1fr)] xl:gap-20">
+      <div className="mx-auto grid max-w-[1280px] gap-9 px-5 pt-20 pb-28 sm:px-8 sm:pt-24 lg:gap-14 lg:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[344px_minmax(0,1fr)] xl:gap-20">
         <div>
           <div className="lg:sticky lg:top-24">
             <IdentityCard profile={profile} socials={socials} resume={resume} />

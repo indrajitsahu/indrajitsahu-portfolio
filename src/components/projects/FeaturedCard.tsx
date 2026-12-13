@@ -22,10 +22,13 @@ export function FeaturedCard({ project, index, total, onOpen }: Props) {
   const muted = solid ? "opacity-85" : "text-muted";
   const pill = solid ? "border-current/30" : "border-line bg-raised";
   return (
-    <SpotlightCard accent={project.color_preset} surface={solid ? `border-transparent ${accentFill[project.color_preset]}` : undefined}
-      className="press-card group/arrow h-full p-2">
-      <div className={`grid h-full gap-2 ${minimal ? "" : "@2xl:grid-cols-[2fr_3fr]"}`}>
-        <div className="flex min-w-0 flex-col p-4 sm:p-5">
+    <SpotlightCard
+      accent={project.color_preset}
+      surface={solid ? `border-transparent ${accentFill[project.color_preset]}` : undefined}
+      className="press-card group/arrow h-full p-2"
+    >
+      <div className={`flex h-full flex-col gap-2 @2xl:grid ${minimal ? "" : "@2xl:grid-cols-[2fr_3fr]"}`}>
+        <div className={`flex min-w-0 flex-col p-3 @2xl:p-5 ${minimal ? "flex-1" : ""}`}>
           <div className="flex items-center justify-between gap-3">
             <span className={`font-mono text-xs ${muted}`}>
               {pad(index + 1)} / {pad(total)}
@@ -36,9 +39,10 @@ export function FeaturedCard({ project, index, total, onOpen }: Props) {
               </span>
             )}
           </div>
-          <h3 className="display mt-6 text-[2rem] leading-[1.04]">{project.title}</h3>
-          <p className={`mt-3 text-[15px] leading-relaxed ${muted}`}>{project.description}</p>
-          <ul className="mt-5 mb-7 flex flex-wrap gap-1.5">
+          <h3 className="display mt-3 line-clamp-2 text-2xl leading-[1.08] @2xl:mt-6 @2xl:line-clamp-none @2xl:text-[2rem] @2xl:leading-[1.04]">{project.title}</h3>
+          <p className={`mt-2 line-clamp-3 text-sm leading-normal @2xl:mt-3 @2xl:line-clamp-none @2xl:text-[15px] @2xl:leading-relaxed ${muted}`}>{project.description}</p>
+          {/* One row on phones: tags that do not fit wrap out of sight. */}
+          <ul className="mt-3 mb-3.5 flex h-[1.625rem] flex-wrap gap-1.5 overflow-hidden @2xl:mt-5 @2xl:mb-7 @2xl:h-auto">
             {project.tech_tags.slice(0, 4).map((tag) => (
               <li
                 key={tag}
@@ -50,10 +54,10 @@ export function FeaturedCard({ project, index, total, onOpen }: Props) {
           </ul>
           <div className="mt-auto flex items-end justify-between gap-3">
             <p>
-              <span className={`display block text-[2.5rem] leading-none ${solid ? "" : accentText[project.color_preset]}`}>
+              <span className={`display block text-[1.75rem] @2xl:text-[2.5rem] leading-none ${solid ? "" : accentText[project.color_preset]}`}>
                 {project.impact_metric}
               </span>
-              <span className={`mt-1.5 block text-xs leading-snug ${muted}`}>{project.impact_label}</span>
+              <span className={`mt-1 line-clamp-2 text-xs @2xl:mt-1.5 leading-snug ${muted}`}>{project.impact_label}</span>
             </p>
             {/* The button stays unpositioned so its ::after covers the whole card. */}
             <button
@@ -72,7 +76,7 @@ export function FeaturedCard({ project, index, total, onOpen }: Props) {
             </button>
           </div>
         </div>
-        {!minimal && <ProjectPreview project={project} />}
+        {!minimal && <ProjectPreview project={project} compact />}
       </div>
     </SpotlightCard>
   );

@@ -2,17 +2,19 @@
 
 import { animate, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { usePreloaderDone } from "@/components/PreloaderProvider";
 
 /** Counts up to the number inside texts such as "70%", "4.2+" or "$3,000". Other text just shows. */
 export function Counter({ text }: { text: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const reduced = useReducedMotion();
+  const ready = usePreloaderDone();
 
   useEffect(() => {
     const node = ref.current;
     const match = text.match(/^(\D*)(\d[\d,]*(?:\.(\d+))?)(.*)$/);
-    if (!inView || reduced || !node || !match) return;
+    if (!ready || !inView || reduced || !node || !match) return;
     const [, prefix, number, fraction = "", suffix] = match;
     const format = new Intl.NumberFormat("en-US", {
       minimumFractionDigits: fraction.length,
@@ -30,7 +32,7 @@ export function Counter({ text }: { text: string }) {
       },
     });
     return () => controls.stop();
-  }, [inView, reduced, text]);
+  }, [ready, inView, reduced, text]);
 
   return (
     <span ref={ref} className="tabular-nums">

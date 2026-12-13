@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { usePreloaderDone } from "@/components/PreloaderProvider";
 
 interface Props {
   children: ReactNode;
@@ -13,15 +14,16 @@ interface Props {
 }
 
 export function Reveal({ children, className, delay = 0, onLoad }: Props) {
-  const shown = { opacity: 1, y: 0 };
+  const hidden = { opacity: 0, y: 24 };
+  const target = usePreloaderDone() ? { opacity: 1, y: 0 } : hidden;
   return (
     <motion.div
       data-reveal
       className={className}
-      initial={{ opacity: 0, y: 24 }}
+      initial={hidden}
       {...(onLoad
-        ? { animate: shown }
-        : { whileInView: shown, viewport: { once: true, amount: 0.2 } })}
+        ? { animate: target }
+        : { whileInView: target, viewport: { once: true, amount: 0.2 } })}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay }}
     >
       {children}

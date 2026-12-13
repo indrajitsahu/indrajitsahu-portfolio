@@ -191,11 +191,19 @@ function Agent() {
 const previews = { pipeline: Pipeline, modernize: Modernize, plugins: Plugins, agent: Agent };
 
 /** The uploaded cover, or an illustrated mockup. Add a mockup by extending `previews`. */
-export function ProjectPreview({ project }: { project: Row<"featured_projects"> }) {
+export function ProjectPreview({
+  project,
+  compact,
+}: {
+  project: Row<"featured_projects">;
+  /** A short cropped strip above the text when the card is narrow. */
+  compact?: boolean;
+}) {
   const { cover_image_url, mockup_preset, color_preset, design_preset } = project;
+  const size = compact ? "order-first min-h-24 flex-1 @2xl:order-none @2xl:min-h-64" : "min-h-64";
   if (cover_image_url) {
     return (
-      <div className="relative h-full min-h-64 overflow-hidden rounded-xl bg-raised">
+      <div className={`relative h-full overflow-hidden rounded-xl bg-raised ${size}`}>
         <Image
           src={cover_image_url}
           alt=""
@@ -217,7 +225,9 @@ export function ProjectPreview({ project }: { project: Row<"featured_projects"> 
     <div
       aria-hidden
       style={{ "--glow": accentVar[color_preset] } as CSSProperties}
-      className={`grid h-full min-h-64 place-items-center overflow-hidden rounded-xl p-4 sm:p-5 ${panel}`}
+      className={`grid h-full justify-items-center overflow-hidden rounded-xl p-4 sm:p-5 ${size} ${
+        compact ? "@2xl:items-center" : "items-center"
+      } ${panel}`}
     >
       <div
         className={`w-full max-w-[25rem] rounded-2xl p-5 shadow-2xl shadow-black/40 transition-transform duration-500 ease-out-expo group-hover/arrow:-translate-y-1.5 ${

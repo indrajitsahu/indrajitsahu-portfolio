@@ -8,11 +8,15 @@ import type { Achievement } from "@/lib/github";
 
 export function GithubAchievements({ achievements }: { achievements: Achievement[] }) {
   return (
-    <ul aria-label="GitHub achievements" className="grid gap-3 @xl:grid-cols-3">
+    <ul aria-label="GitHub achievements" className="grid grid-cols-2 gap-3 @xl:grid-cols-3">
       {achievements.map(({ name, tier, description, image, icon, accent, url }) => {
         return (
-          <li key={name}>
-            <SpotlightCard accent={accent} className="press-card group flex h-full items-start gap-3.5 p-4">
+          // An odd last card fills its row, icon beside the text.
+          <li
+            key={name}
+            className="@max-xl:[&:last-child:nth-child(odd)]:col-span-2 @max-xl:[&:last-child:nth-child(odd)>div]:flex-row"
+          >
+            <SpotlightCard accent={accent} className="press-card group flex h-full flex-col items-start gap-3 p-4 @xl:flex-row @xl:gap-3.5">
               <span
                 className={`grid size-12 shrink-0 place-items-center rounded-full transition-shadow duration-300 group-hover:shadow-[0_0_26px_-4px_var(--badge)] ${image ? "" : accentFill[accent]}`}
                 style={{ "--badge": accentVar[accent] } as CSSProperties}
