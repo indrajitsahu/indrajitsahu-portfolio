@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Inter, JetBrains_Mono, Montserrat, Plus_Jakarta_Sans } from "next/font/google";
 import { CustomCursor } from "@/components/CustomCursor";
+import { InteractiveDotGrid } from "@/components/InteractiveDotGrid";
 import { PageTransition } from "@/components/PageTransition";
 import { Preloader } from "@/components/Preloader";
 import { PreloaderProvider } from "@/components/PreloaderProvider";
@@ -61,7 +62,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Preloader name={name} />
         <MotionProvider>
           <PreloaderProvider>
-            <PageTransition>{children}</PageTransition>
+            <PageTransition>
+              <InteractiveDotGrid />
+              <div className="relative z-10">{children}</div>
+            </PageTransition>
           </PreloaderProvider>
           <CustomCursor />
           <TapBadge />
