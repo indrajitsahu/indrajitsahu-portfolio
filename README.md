@@ -11,7 +11,11 @@ npm run build
 
 ## Editing
 
-All content lives in `src/data/portfolio.ts`.
+Content is edited at `/admin-indrajit`, stored in Supabase and published on save. Setup: [ADMIN_SETUP.md](ADMIN_SETUP.md).
+
+Without Supabase the site uses `src/data/portfolio.ts`, described below. `src/data/default-content.ts` maps it to the database tables.
+
+Adding a field takes four edits: `supabase/schema.sql`, `src/lib/content-schema.ts`, `src/data/default-content.ts` and `src/components/admin/fields-config.ts`.
 
 | To change | Do this |
 | --- | --- |
@@ -19,7 +23,7 @@ All content lives in `src/data/portfolio.ts`.
 | Resume | Replace `public/resume.pdf` |
 | Social links | `socials` |
 | Years of experience | Automatic, counted from `experienceStartDate` |
-| GitHub achievements | Automatic; `githubAchievements` is the fallback, `achievementDescriptions` the text |
+| GitHub achievements | `githubAchievements`, with text from `achievementDescriptions` |
 | Footer note | `footer.doodle` |
 | Privacy / Terms text | `legal` |
 | New pages | Link to them with `<TransitionLink href="/...">` to get the curtain transition |
@@ -30,9 +34,8 @@ All content lives in `src/data/portfolio.ts`.
 
 ## GitHub sync
 
-`src/lib/github.ts` refreshes hourly (ISR): public repos, profile stats, and achievements read from the public achievements page. Forks, archived and empty repos are skipped. Each source falls back on its own, to `src/data/github-snapshot.json` for repos and `githubAchievements` for badges.
+`src/lib/github.ts` refreshes hourly (ISR): public repos, profile stats, and achievements read from the public achievements page. Forks, archived and empty repos are skipped. If GitHub is unreachable, repos come from `src/data/github-snapshot.json`. Which repos and achievements show is set in the admin; tiers and badge images come from GitHub.
 
 ## Environment variables (optional)
 
-- `NEXT_PUBLIC_SITE_URL`: canonical URL once you have a custom domain
-- `GITHUB_TOKEN`: raises the GitHub API rate limit (no scopes needed)
+All are listed in `.env.example`.
