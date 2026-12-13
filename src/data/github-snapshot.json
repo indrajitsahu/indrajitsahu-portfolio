@@ -1,0 +1,232 @@
+[
+  {
+    "name": "neat-planner",
+    "description": "A calm, all-in-one personal life planner for the web.",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-11T22:34:48Z",
+    "html_url": "https://github.com/indrajitsahu/neat-planner",
+    "homepage": "https://neat-planner.vercel.app",
+    "topics": [],
+    "fork": false,
+    "archived": false,
+    "size": 2867
+  },
+  {
+    "name": "Real-Time-Chatting-App",
+    "description": "This is a Realtime Chat Application uses socket.io library to make a server and client connection where you can chat with your friends globally.",
+    "language": "JavaScript",
+    "stargazers_count": 6,
+    "pushed_at": "2022-07-27T11:09:02Z",
+    "html_url": "https://github.com/indrajitsahu/Real-Time-Chatting-App",
+    "homepage": "https://realtime-chat-with-me-app.herokuapp.com/",
+    "topics": [
+      "chat-application",
+      "javascript",
+      "socket-io",
+      "webdevelopment",
+      "websocket"
+    ],
+    "fork": false,
+    "archived": false,
+    "size": 106
+  },
+  {
+    "name": "Random-Video-Calling-App-FullHD",
+    "description": "A simple video calling application uses Firebase database and WebRTC API that enables you Peer-to-Peer Full-HD video and audio connection.",
+    "language": "Java",
+    "stargazers_count": 17,
+    "pushed_at": "2024-01-22T09:56:59Z",
+    "html_url": "https://github.com/indrajitsahu/Random-Video-Calling-App-FullHD",
+    "homepage": "",
+    "topics": [
+      "androiddevelopment",
+      "api",
+      "peerjs-webrtc",
+      "videocalling",
+      "webrtc"
+    ],
+    "fork": false,
+    "archived": false,
+    "size": 2665
+  },
+  {
+    "name": "Covid19-Tracker-Global-Project",
+    "description": "This is a covid19-tracker API project helps to get the actual data around the globe. All countries with their respective data comes through this API that updates in every 10 minutes.",
+    "language": "Java",
+    "stargazers_count": 6,
+    "pushed_at": "2022-02-03T07:05:17Z",
+    "html_url": "https://github.com/indrajitsahu/Covid19-Tracker-Global-Project",
+    "homepage": "",
+    "topics": [
+      "android-development",
+      "api-server",
+      "covid19-api",
+      "covid19-tracker",
+      "java"
+    ],
+    "fork": false,
+    "archived": false,
+    "size": 479
+  },
+  {
+    "name": "ReMailer-B2C-MCP-Server",
+    "description": "Automated B2C Subscription Renewal Emailer, using Python & SMTP & Azure SQL DB - securely sends personalized, high-priority emails to multiple recipients. Configurable via .env and config.py for easy deployment.",
+    "language": "Python",
+    "stargazers_count": 1,
+    "pushed_at": "2025-09-28T08:26:01Z",
+    "html_url": "https://github.com/indrajitsahu/ReMailer-B2C-MCP-Server",
+    "homepage": "",
+    "topics": [],
+    "fork": false,
+    "archived": false,
+    "size": 9
+  },
+  {
+    "name": "indrajitsahu",
+    "description": null,
+    "language": null,
+    "stargazers_count": 4,
+    "pushed_at": "2025-11-01T18:27:21Z",
+    "html_url": "https://github.com/indrajitsahu/indrajitsahu",
+    "homepage": null,
+    "topics": [],
+    "fork": false,
+    "archived": false,
+    "size": 53
+  },
+  {
+    "name": "Note-Taking-App-Pure-JavaScript",
+    "description": "This is a note taking app where you can take you notes through your browser. This is simple and easy to use and take any note at any time.",
+    "language": "HTML",
+    "stargazers_count": 7,
+    "pushed_at": "2022-03-08T06:52:34Z",
+    "html_url": "https://github.com/indrajitsahu/Note-Taking-App-Pure-JavaScript",
+    "homepage": "https://indrajitsahu.github.io/Note-Taking-App-Pure-JavaScript/",
+    "topics": [
+      "javascript-applications",
+      "note-taking",
+      "notes-app",
+      "productivity",
+      "webdevelopment"
+    ],
+    "fork": false,
+    "archived": false,
+    "size": 6
+  },
+  {
+    "name": "IP-Location-Tracker",
+    "description": "A simple API based application that gives you precise location and internet provider information of any IP that you have as well as you own IP.",
+    "language": "JavaScript",
+    "stargazers_count": 1,
+    "pushed_at": "2022-09-25T19:38:58Z",
+    "html_url": "https://github.com/indrajitsahu/IP-Location-Tracker",
+    "homepage": "https://indrajitsahu.github.io/IP-Location-Tracker/",
+    "topics": [
+      "ip",
+      "ip-api",
+      "ip-location-api",
+      "location-api",
+      "location-tracker"
+    ],
+    "fork": false,
+    "archived": false,
+    "size": 3
+  },
+  {
+    "name": "JSON-Power-DB-Project",
+    "description": "With a high-performance DB known as JSONPowerDB used API application where basic CRUD opration performed by different methods like GET, PUT, UPDATE and DELETE.",
+    "language": "HTML",
+    "stargazers_count": 6,
+    "pushed_at": "2022-07-16T08:14:47Z",
+    "html_url": "https://github.com/indrajitsahu/JSON-Power-DB-Project",
+    "homepage": "https://jsonpowerdb.herokuapp.com/",
+    "topics": [
+      "ajax-request",
+      "crud-operation",
+      "database",
+      "httprequest",
+      "jsonpowerdb",
+      "rest-api"
+    ],
+    "fork": false,
+    "archived": false,
+    "size": 34
+  },
+  {
+    "name": "Project-Meme-Share-App-Using-API",
+    "description": "This project will call the random memes from reddit using an API and show it to the application and it can be sharable by links that are generated by the time of calling the random memes.",
+    "language": "Java",
+    "stargazers_count": 5,
+    "pushed_at": "2021-10-23T03:33:04Z",
+    "html_url": "https://github.com/indrajitsahu/Project-Meme-Share-App-Using-API",
+    "homepage": "",
+    "topics": [
+      "android-application",
+      "android-development",
+      "api",
+      "apiresponse",
+      "project"
+    ],
+    "fork": false,
+    "archived": false,
+    "size": 909
+  },
+  {
+    "name": "Random-Jokes-Chrome-Extension",
+    "description": "Enables you to get a new joke every time you click on this extension in your browser. It uses a Joke API that randomly give you a joke every time.",
+    "language": "HTML",
+    "stargazers_count": 5,
+    "pushed_at": "2022-02-21T14:16:03Z",
+    "html_url": "https://github.com/indrajitsahu/Random-Jokes-Chrome-Extension",
+    "homepage": "https://github.com/Indrajit030/Random-Jokes-Chrome-Extension",
+    "topics": [
+      "api",
+      "api-rest",
+      "chrome-extension",
+      "jokes-api",
+      "project"
+    ],
+    "fork": false,
+    "archived": false,
+    "size": 14
+  },
+  {
+    "name": "NewsHome-Api-App-Project",
+    "description": "This is a simple API integrated news application where the news will be updated by time to time and gives you updated news on the go.",
+    "language": "JavaScript",
+    "stargazers_count": 2,
+    "pushed_at": "2022-08-15T18:53:28Z",
+    "html_url": "https://github.com/indrajitsahu/NewsHome-Api-App-Project",
+    "homepage": "",
+    "topics": [
+      "api-server",
+      "get-request",
+      "news-api",
+      "news-app",
+      "post-request"
+    ],
+    "fork": false,
+    "archived": false,
+    "size": 44
+  },
+  {
+    "name": "Weather-API-Global-Project",
+    "description": "This is a weather API app that fetches multiple places with realtime weather data from an API and show it with a pretty UI.",
+    "language": "HTML",
+    "stargazers_count": 2,
+    "pushed_at": "2022-08-27T11:50:53Z",
+    "html_url": "https://github.com/indrajitsahu/Weather-API-Global-Project",
+    "homepage": "",
+    "topics": [
+      "api-server",
+      "fetch-api",
+      "weather-api",
+      "weather-forcast-api",
+      "weather-forecast"
+    ],
+    "fork": false,
+    "archived": false,
+    "size": 19
+  }
+]

@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #050505;
+  --color-surface: #0d0d0f;
+  --color-raised: #141417;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-muted: #9a9aa6;
+  --color-ghost: #26262c;
+  --color-ink: #0a0a0a;
+  --color-paper: #fafafa;
+
+  --color-orange: #ff5e1a;
+  --color-green: #c8ff00;
+  --color-purple: #9d4edd;
+  --color-purple-soft: #c08bf0;
+  --color-red: #ff2e4c;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
+}
+
+@layer base {
+  html {
+    background: var(--color-page);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background: var(--color-page);
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+/* Top inner highlight that makes buttons read as physical. */
+@utility tactile {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+@utility tactile-dark {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Dark card with a cursor-following glow. SpotlightCard sets --x and --y. */
+@layer components {
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spotlight::before,
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-out-expo);
+  }
+
+  .spotlight::before {
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      420px circle at var(--x, 50%) var(--y, 0%),
+      color-mix(in srgb, var(--glow) 13%, transparent),
+      transparent 70%
+    );
+  }
+
+  .spotlight::after {
+    inset: -1px;
+    padding: 1px;
+    background: radial-gradient(
+      320px circle at var(--x, 50%) var(--y, 0%),
+      var(--glow),
+      transparent 70%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  .spotlight:hover::before,
+  .spotlight:hover::after,
+  .spotlight:focus-within::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,150 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Check, Database, Mail, Puzzle, Server, Sparkles, Waves } from "lucide-react";
+import type { FeaturedProject } from "@/data/portfolio";
+import { accentFill } from "@/lib/accent";
+
+const view = { once: true, amount: 0.4 };
+
+function Pipeline() {
+  const nodes = [
+    { icon: Server, label: "On-prem" },
+    { icon: Waves, label: "Delta Lake" },
+    { icon: Database, label: "Databricks" },
+  ];
+  const bars = [
+    { label: "On-prem", width: "100%", fill: "bg-white/25" },
+    { label: "Databricks", width: "25%", fill: "bg-green" },
+  ];
+  return (
+    <>
+      <div className="flex items-center justify-between">
+        {nodes.map(({ icon: Icon, label }, i) => (
+          <div key={label} className="contents">
+            {i > 0 && (
+              <div className="relative mx-1 mb-5 h-px flex-1 overflow-hidden bg-white/20">
+                <motion.span
+                  className="absolute inset-y-0 w-1/2 bg-green"
+                  initial={{ x: "-100%" }}
+                  whileInView={{ x: "200%" }}
+                  viewport={{ amount: 0.4 }}
+                  transition={{ duration: 1.6, repeat: Infinity, ease: "linear", delay: i * 0.5 }}
+                />
+              </div>
+            )}
+            <div className="flex flex-col items-center gap-1.5">
+              <span className="grid size-10 place-items-center rounded-xl border border-line bg-raised">
+                <Icon className="size-[18px]" />
+              </span>
+              <span className="text-[11px] text-muted">{label}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-5 space-y-2.5">
+        <p className="text-[11px] text-muted">Job execution time</p>
+        {bars.map(({ label, width, fill }, i) => (
+          <div key={label} className="flex items-center gap-3 text-[11px]">
+            <span className="w-16 text-white/80">{label}</span>
+            <span className="h-3 flex-1 rounded-full bg-white/5">
+              <motion.span
+                className={`block h-full rounded-full ${fill}`}
+                initial={{ width: 0 }}
+                whileInView={{ width }}
+                viewport={view}
+                transition={{ duration: 1.1, delay: 0.2 + i * 0.25, ease: [0.16, 1, 0.3, 1] }}
+              />
+            </span>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function Plugins() {
+  const plugins = ["Region tax rules", "Client rules", "Regression tests"];
+  return (
+    <div className="grid grid-cols-[0.8fr_1fr] items-stretch gap-3">
+      <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-line bg-raised p-4 text-center">
+        <Server className="size-6 text-orange" />
+        <span className="text-sm font-semibold">Core product</span>
+        <span className="text-[11px] text-muted">stays untouched</span>
+      </div>
+      <div className="space-y-2.5">
+        {plugins.map((label, i) => (
+          <motion.div
+            key={label}
+            initial={{ x: 36, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            viewport={view}
+            transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.2 + i * 0.14 }}
+            className="relative flex items-center gap-2 rounded-xl bg-orange px-3 py-2.5 text-xs font-semibold text-ink before:absolute before:top-1/2 before:-left-3 before:h-2 before:w-3 before:-translate-y-1/2 before:bg-orange"
+          >
+            <Puzzle className="size-4 shrink-0" />
+            {label}
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Agent() {
+  const steps = [
+    { icon: Database, label: "Azure SQL: find expired users" },
+    { icon: Mail, label: "SMTP: send renewal emails" },
+  ];
+  return (
+    <div className="space-y-2.5 text-xs">
+      <motion.p
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={view}
+        className="ml-auto w-fit rounded-2xl rounded-br-md bg-purple px-3.5 py-2.5 font-medium"
+      >
+        Send renewal emails to expired users
+      </motion.p>
+      <div className="rounded-2xl rounded-bl-md border border-line bg-raised p-3">
+        <p className="flex items-center gap-2 font-semibold">
+          <Sparkles className="size-4 text-purple-soft" />
+          Claude via MCP
+        </p>
+        <ul className="mt-2.5 space-y-2">
+          {steps.map(({ icon: Icon, label }, i) => (
+            <motion.li
+              key={label}
+              initial={{ opacity: 0, x: -10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={view}
+              transition={{ delay: 0.35 + i * 0.25 }}
+              className="flex items-center gap-2 text-white/80"
+            >
+              <Icon className="size-3.5 shrink-0" />
+              <span className="flex-1">{label}</span>
+              <Check className="size-3.5 shrink-0 text-purple-soft" strokeWidth={3} />
+            </motion.li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+const previews = { pipeline: Pipeline, plugins: Plugins, agent: Agent };
+
+/** Illustrated, code-only mockup. Add a new one by extending `previews`. */
+export function ProjectPreview({ project }: { project: FeaturedProject }) {
+  const Preview = previews[project.preview];
+  return (
+    <div
+      aria-hidden
+      className={`grid h-full min-h-64 place-items-center overflow-hidden rounded-xl p-4 sm:p-5 ${accentFill[project.accent]}`}
+    >
+      <div className="w-full max-w-sm rounded-2xl bg-ink p-4 text-white shadow-2xl shadow-black/40 transition-transform duration-500 ease-out-expo group-hover/arrow:-translate-y-1.5">
+        <Preview />
+      </div>
+    </div>
+  );
+}
