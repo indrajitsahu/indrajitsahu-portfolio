@@ -38,7 +38,7 @@ export function IdentityCard({
       aria-label={`About ${profile.name}`}
       className="relative mx-auto w-full max-w-[400px] overflow-hidden rounded-3xl bg-paper p-4 text-ink lg:max-w-none lg:px-6 lg:pt-6 lg:pb-5"
     >
-      <div className="flex items-center gap-4 lg:block">
+      <div className="flex items-start gap-4 lg:block">
         <motion.div
           data-reveal
           variants={rise}
@@ -68,7 +68,7 @@ export function IdentityCard({
           <path d="M0 14C22 92 158 106 186 0" />
         </svg>
 
-        <motion.div data-reveal variants={rise} className="min-w-0 lg:text-center">
+        <motion.div data-reveal variants={rise} className="flex min-h-26 min-w-0 flex-col justify-between gap-1 py-0.5 lg:block lg:min-h-0 lg:py-0 lg:text-center">
           <h2 className="display text-[1.625rem] leading-none lg:mt-4 lg:text-[2.125rem]">{profile.name}</h2>
 
           <div className="relative -mx-6 mt-2.5 hidden h-9 lg:block">
@@ -88,36 +88,49 @@ export function IdentityCard({
             </span>
           </div>
 
-          <p className="mt-2 text-[13px] leading-snug font-medium text-neutral-600 lg:mt-2.5 lg:text-[15px]">
+          <p className="text-[13px] leading-snug font-medium text-neutral-600 lg:mt-2.5 lg:text-[15px]">
             {profile.role}
             <br />
             {profile.focus}
           </p>
+          <p className="flex items-center gap-1 text-xs font-medium text-neutral-600 lg:hidden">
+            <MapPin aria-hidden className="size-3.5 shrink-0" />
+            {profile.location}
+          </p>
         </motion.div>
       </div>
 
-      <motion.div
-        data-reveal
-        variants={rise}
-        className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-2 text-[11px] font-medium min-[375px]:text-xs lg:justify-center lg:gap-x-3"
-      >
-        <span className="inline-flex items-center gap-1 text-neutral-600">
-          <MapPin aria-hidden className="size-3.5" />
-          {profile.location}
-        </span>
-        {profile.status_text && (
-          <span className="inline-flex items-center gap-2 rounded-full bg-ink px-2.5 py-1.5 text-white lg:px-3">
-            <StatusDot accent={profile.is_available ? "green" : "red"} pulse={profile.is_available} />
-            {profile.status_text}
+      <motion.div data-reveal variants={rise} className="mt-3">
+        <div className={`grid gap-2.5 lg:hidden ${profile.status_text ? "grid-cols-2" : ""}`}>
+          {profile.status_text && (
+            <span className="flex h-12 min-w-0 items-center justify-center gap-2 rounded-full bg-ink px-1 text-[13px] font-semibold whitespace-nowrap text-white">
+              <StatusDot accent={profile.is_available ? "green" : "red"} pulse={profile.is_available} />
+              <span className="truncate">{profile.is_available ? "Open to work" : profile.status_text}</span>
+            </span>
+          )}
+          <Button href={resume.href} download={resume.fileName} variant="dark" arrow="down" className="max-[349px]:pl-3.5">
+            Resume
+          </Button>
+        </div>
+        <div className="hidden flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs font-medium lg:flex">
+          <span className="inline-flex items-center gap-1 text-neutral-600">
+            <MapPin aria-hidden className="size-3.5" />
+            {profile.location}
           </span>
-        )}
+          {profile.status_text && (
+            <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 text-white">
+              <StatusDot accent={profile.is_available ? "green" : "red"} pulse={profile.is_available} />
+              {profile.status_text}
+            </span>
+          )}
+        </div>
       </motion.div>
 
       <motion.div data-reveal variants={rise}>
-        <SocialLinks links={socials} theme="light" className="mt-3 justify-between gap-x-1 lg:mt-4 lg:gap-x-2 lg:justify-center" />
+        <SocialLinks links={socials} theme="light" className="mt-3 justify-center gap-3 max-[349px]:gap-1 lg:mt-4 lg:gap-2" />
       </motion.div>
 
-      <motion.div data-reveal variants={rise}>
+      <motion.div data-reveal variants={rise} className="hidden lg:block">
         <Button
           href={resume.href}
           download={resume.fileName}
@@ -125,7 +138,7 @@ export function IdentityCard({
           arrow="down"
           cursor="download"
           cursorColor="orange"
-          className="mt-3 w-full lg:mt-4"
+          className="mt-4 w-full"
         >
           Download Resume
         </Button>
