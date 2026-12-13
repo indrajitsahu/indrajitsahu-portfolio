@@ -500,7 +500,6 @@ export const legal: LegalDoc[] = [
     paragraphs: [
       "This is a personal portfolio. It has no accounts, no ads and no analytics, and it sets no tracking cookies.",
       "The contact form does not store anything here. It opens your own email app with the message filled in, and nothing is sent until you press send there.",
-      "Your browser keeps one small flag for the current session so the intro animation plays only once. It is cleared when you close the tab.",
       "The hosting provider may keep standard server logs, such as IP addresses, to run and protect the site. Links to LinkedIn, GitHub and other sites follow their own privacy policies.",
       `Questions? Email ${profile.email}.`,
     ],

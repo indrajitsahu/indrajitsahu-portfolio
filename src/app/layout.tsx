@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Inter, JetBrains_Mono, Montserrat, Plus_Jakarta_Sans } from "next/font/google";
 import { CustomCursor } from "@/components/CustomCursor";
+import { PageTransition } from "@/components/PageTransition";
 import { Preloader } from "@/components/Preloader";
 import { TapBadge } from "@/components/TapBadge";
 import { MotionProvider } from "@/components/layout/MotionProvider";
@@ -51,9 +52,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript>
           <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
         </noscript>
-        <Preloader />
+        <Preloader name={profile.name} />
         <MotionProvider>
-          {children}
+          <PageTransition>{children}</PageTransition>
           <CustomCursor />
           <TapBadge />
         </MotionProvider>

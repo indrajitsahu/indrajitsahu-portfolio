@@ -152,7 +152,7 @@
   }
 }
 
-/* Intro curtain: 0.5s hold, 0.4s lift. Skipped once seen this session. */
+/* Intro curtain: 0.4s hold, 0.35s lift, on every page load. */
 .preloader {
   position: fixed;
   inset: 0;
@@ -161,14 +161,14 @@
   place-items: center;
   background: #050505;
   pointer-events: none;
-  animation: curtain 0.4s cubic-bezier(0.76, 0, 0.24, 1) 0.5s forwards;
+  animation: curtain 0.35s cubic-bezier(0.76, 0, 0.24, 1) 0.4s forwards;
 }
 
 .preloader-content {
   display: flex;
   align-items: center;
   gap: 0.875rem;
-  animation: intro-text 0.6s ease-out both;
+  animation: intro-text 0.5s ease-out both;
 }
 
 .preloader-dot {
@@ -187,10 +187,10 @@
   height: 2px;
   background: var(--color-orange);
   transform-origin: left;
-  animation: intro-bar 0.5s cubic-bezier(0.76, 0, 0.24, 1) both;
+  animation: intro-bar 0.4s cubic-bezier(0.76, 0, 0.24, 1) both;
 }
 
-html[data-intro="seen"] .preloader {
+html[data-intro="skip"] .preloader {
   display: none;
 }
 
