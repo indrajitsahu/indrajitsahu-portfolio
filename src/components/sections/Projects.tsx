@@ -11,7 +11,8 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusDot } from "@/components/ui/StatusDot";
-import { featuredProjects, githubSettings, type FeaturedProject } from "@/data/portfolio";
+import { githubSettings } from "@/data/portfolio";
+import type { Row } from "@/lib/content-schema";
 import type { GitHubData } from "@/lib/github";
 
 const filters = [
@@ -33,10 +34,16 @@ const item = {
   transition: { type: "spring", stiffness: 260, damping: 30 },
 } as const;
 
-export function Projects({ repos, live, achievements, profile }: GitHubData) {
+export function Projects({
+  featured,
+  repos,
+  live,
+  achievements,
+  profile,
+}: GitHubData & { featured: Row<"featured_projects">[] }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [showAll, setShowAll] = useState(false);
-  const [open, setOpen] = useState<FeaturedProject | null>(null);
+  const [open, setOpen] = useState<Row<"featured_projects"> | null>(null);
 
   function select(id: Filter) {
     const isCategory = id === "ai-fullstack" || id === "backend-cloud";
@@ -44,7 +51,7 @@ export function Projects({ repos, live, achievements, profile }: GitHubData) {
       featured:
         id === "github"
           ? []
-          : featuredProjects.filter((p) => !isCategory || p.categories.includes(id)),
+          : featured.filter((p) => !isCategory || p.categories.includes(id)),
       repos:
         id === "featured" ? [] : repos.filter((r) => !isCategory || r.categories.includes(id)),
     };

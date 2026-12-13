@@ -1,10 +1,13 @@
+import "server-only";
+import type { IconNode } from "@/components/ui/Icon";
 import {
   achievementDescriptions,
-  githubAchievements,
   githubSettings,
   type ProjectCategory,
 } from "@/data/portfolio";
 import snapshot from "@/data/github-snapshot.json";
+import type { ColorPreset, Row } from "./content-schema";
+import type { WithIcon } from "./portfolio-loader";
 
 export interface Repo {
   name: string;
@@ -26,6 +29,8 @@ export interface Achievement {
   description: string;
   /** GitHub's badge artwork, or null to show an icon. */
   image: string | null;
+  icon: IconNode | null;
+  accent: ColorPreset;
   url: string;
 }
 
@@ -48,7 +53,7 @@ export interface GitHubData {
   live: boolean;
 }
 
-interface ApiRepo {
+export interface ApiRepo {
   name: string;
   description: string | null;
   language: string | null;
@@ -101,23 +106,35 @@ const updatedFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
-/** Settings from portfolio.ts are layered on here: hidden, pinned and custom descriptions. */
-function toRepos(data: ApiRepo[]): Repo[] {
-  const { hidden, pinned, descriptions } = githubSettings;
-  const rank = (name: string) => (pinned.includes(name) ? pinned.indexOf(name) : pinned.length);
-  return [...data]
-    .sort((a, b) => rank(a.name) - rank(b.name) || b.pushed_at.localeCompare(a.pushed_at))
-    .filter(
-      (repo) =>
-        !repo.fork &&
-        !repo.archived &&
-        repo.size > 0 &&
-        !hidden.includes(repo.name),
-    )
+type RepoOverride = Row<"github_repo_overrides">;
+
+/** Pinned first, then your saved order, then the latest push. */
+export function sortRepos(data: ApiRepo[], overrides: RepoOverride[]): ApiRepo[] {
+  const saved = new Map(overrides.map((override) => [override.repo_name, override]));
+  const pin = (name: string) => (saved.get(name)?.is_pinned ? 0 : 1);
+  const order = (name: string) => saved.get(name)?.sort_order ?? Number.MAX_SAFE_INTEGER;
+  return [...data].sort(
+    (a, b) =>
+      pin(a.name) - pin(b.name) ||
+      order(a.name) - order(b.name) ||
+      b.pushed_at.localeCompare(a.pushed_at),
+  );
+}
+
+/** Forks, archived and empty repos stay hidden unless an override shows them. */
+export const isRepoHidden = (repo: ApiRepo, override?: RepoOverride) =>
+  override?.is_hidden ?? (repo.fork || repo.archived || repo.size === 0);
+
+function toRepos(data: ApiRepo[], overrides: RepoOverride[]): Repo[] {
+  const saved = new Map(overrides.map((override) => [override.repo_name, override]));
+  return sortRepos(data, overrides)
+    .filter((repo) => !isRepoHidden(repo, saved.get(repo.name)))
     .map((repo) => ({
       name: repo.name,
-      title: repo.name.replace(/[-_]+/g, " ").replace(/\b[a-z]/g, (c) => c.toUpperCase()),
-      description: descriptions[repo.name] ?? repo.description ?? "",
+      title:
+        saved.get(repo.name)?.custom_title ||
+        repo.name.replace(/[-_]+/g, " ").replace(/\b[a-z]/g, (c) => c.toUpperCase()),
+      description: saved.get(repo.name)?.custom_description || repo.description || "",
       language: repo.language,
       stars: repo.stargazers_count,
       updated: updatedFormat.format(new Date(repo.pushed_at)),
@@ -128,11 +145,12 @@ function toRepos(data: ApiRepo[]): Repo[] {
     }));
 }
 
-const HOURLY = { next: { revalidate: 3600 } };
+const caching = (fresh: boolean): RequestInit =>
+  fresh ? { cache: "no-store" } : { next: { revalidate: 3600 } };
 
-async function fetchApi<T>(path: string): Promise<T> {
+async function fetchApi<T>(path: string, fresh: boolean): Promise<T> {
   const response = await fetch(`https://api.github.com/${path}`, {
-    ...HOURLY,
+    ...caching(fresh),
     headers: {
       Accept: "application/vnd.github+json",
       ...(process.env.GITHUB_TOKEN && { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }),
@@ -153,53 +171,77 @@ async function orNull<T>(promise: Promise<T>): Promise<T | null> {
   }
 }
 
-const describe = (name: string) =>
-  achievementDescriptions[name] ?? "Earned for activity on GitHub.";
+type LiveAchievement = Pick<Achievement, "name" | "tier" | "image" | "url">;
 
-/**
- * GitHub has no achievements API, so this reads the public achievements page.
- * Falls back to githubAchievements in portfolio.ts if the page fails or changes.
- */
-export async function fetchGitHubAchievements(
-  username: string = githubSettings.username,
-): Promise<Achievement[]> {
-  const page = `https://github.com/${username}?tab=achievements`;
+const achievementsPage = `https://github.com/${githubSettings.username}?tab=achievements`;
 
-  async function scrape(): Promise<Achievement[]> {
-    const response = await fetch(page, {
-      ...HOURLY,
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; portfolio)", Accept: "text/html" },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!response.ok) throw new Error(`GitHub achievements responded ${response.status}`);
-    // One <details data-achievement-slug="..."> card per badge.
-    const cards = (await response.text()).split('data-achievement-slug="').slice(1);
-    const achievements = cards.flatMap((card) => {
-      const name = card.match(/alt="Achievement: ([^"]+)"/)?.[1];
-      if (!name) return [];
-      const slug = card.match(/^[\w-]+/)?.[0];
-      return {
-        name,
-        tier: card.match(/achievement-tier-label[^>]*>\s*(x\d+)/)?.[1] ?? "",
-        description: describe(name),
-        image: card.match(/src="(https:\/\/github\.githubassets\.com\/[^"]+)"/)?.[1] ?? null,
-        url: `https://github.com/${username}?achievement=${slug}&tab=achievements`,
-      };
-    });
-    if (!achievements.length) throw new Error("No achievements found on the GitHub page");
-    return achievements;
-  }
-
-  return (
-    (await orNull(scrape())) ??
-    githubAchievements.map(({ name, tier }) => ({
+/** GitHub has no achievements API, so this reads the public achievements page. */
+async function scrapeAchievements(fresh: boolean): Promise<LiveAchievement[]> {
+  const response = await fetch(achievementsPage, {
+    ...caching(fresh),
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; portfolio)", Accept: "text/html" },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error(`GitHub achievements responded ${response.status}`);
+  // One <details data-achievement-slug="..."> card per badge.
+  const cards = (await response.text()).split('data-achievement-slug="').slice(1);
+  const achievements = cards.flatMap((card) => {
+    const name = card.match(/alt="Achievement: ([^"]+)"/)?.[1];
+    if (!name) return [];
+    const slug = card.match(/^[\w-]+/)?.[0];
+    return {
       name,
-      tier,
-      description: describe(name),
-      image: null,
-      url: page,
-    }))
-  );
+      tier: card.match(/achievement-tier-label[^>]*>\s*(x\d+)/)?.[1] ?? "",
+      image: card.match(/src="(https:\/\/github\.githubassets\.com\/[^"]+)"/)?.[1] ?? null,
+      url: `https://github.com/${githubSettings.username}?achievement=${slug}&tab=achievements`,
+    };
+  });
+  if (!achievements.length) throw new Error("No achievements found on the GitHub page");
+  return achievements;
+}
+
+interface RawGitHub {
+  repos: ApiRepo[] | null;
+  user: ApiUser | null;
+  achievements: LiveAchievement[] | null;
+}
+
+// Every admin save rebuilds the page. Keeping the last answer for an hour stops a round of
+// edits from using up GitHub's 60 requests per hour.
+let memo: { at: number; data: RawGitHub } | null = null;
+
+/** Raw GitHub data. Pass fresh to skip the saved copy. */
+export async function fetchGitHub(fresh = false): Promise<RawGitHub> {
+  if (!fresh && memo && Date.now() - memo.at < 3_600_000) return memo.data;
+  const { username } = githubSettings;
+  const [repos, user, achievements] = await Promise.all([
+    orNull(fetchApi<ApiRepo[]>(`users/${username}/repos?sort=updated&per_page=100`, fresh)),
+    orNull(fetchApi<ApiUser>(`users/${username}`, fresh)),
+    orNull(scrapeAchievements(fresh)),
+  ]);
+  const data = { repos, user, achievements };
+  if (repos && user && achievements) memo = { at: Date.now(), data };
+  return data;
+}
+
+/** Saved achievements decide what shows. Live data fills in an empty tier or badge image. */
+function toAchievements(
+  saved: WithIcon<Row<"github_achievements">>[],
+  live: LiveAchievement[] | null,
+): Achievement[] {
+  return saved.map((row) => {
+    const match = live?.find((achievement) => achievement.name === row.title);
+    return {
+      name: row.title,
+      tier: row.tier || (match?.tier ?? ""),
+      description:
+        row.description || (achievementDescriptions[row.title] ?? "Earned for activity on GitHub."),
+      image: row.badge_url || (match?.image ?? null),
+      icon: row.icon,
+      accent: row.color_preset,
+      url: match?.url ?? achievementsPage,
+    };
+  });
 }
 
 function topLanguages(repos: ApiRepo[]): string[] {
@@ -217,28 +259,26 @@ function topLanguages(repos: ApiRepo[]): string[] {
  * Repos, profile stats and achievements, refreshed hourly through ISR.
  * Set GITHUB_TOKEN (optional, no scopes needed) to raise the API rate limit.
  */
-export async function getGitHubData(): Promise<GitHubData> {
-  const { username } = githubSettings;
-  const [liveRepos, user, achievements] = await Promise.all([
-    orNull(fetchApi<ApiRepo[]>(`users/${username}/repos?sort=updated&per_page=100`)),
-    orNull(fetchApi<ApiUser>(`users/${username}`)),
-    fetchGitHubAchievements(username),
-  ]);
-  const repos = liveRepos ?? (snapshot as ApiRepo[]);
+export async function getGitHubData(
+  overrides: RepoOverride[],
+  achievements: WithIcon<Row<"github_achievements">>[],
+): Promise<GitHubData> {
+  const raw = await fetchGitHub();
+  const repos = raw.repos ?? (snapshot as ApiRepo[]);
   const own = repos.filter((repo) => !repo.fork);
 
   return {
-    repos: toRepos(repos),
-    achievements,
+    repos: toRepos(repos, overrides),
+    achievements: toAchievements(achievements, raw.achievements),
     profile: {
-      username,
-      avatar: user?.avatar_url ?? null,
-      bio: user?.bio ?? null,
-      followers: user?.followers ?? null,
-      publicRepos: user?.public_repos ?? null,
+      username: githubSettings.username,
+      avatar: raw.user?.avatar_url ?? null,
+      bio: raw.user?.bio ?? null,
+      followers: raw.user?.followers ?? null,
+      publicRepos: raw.user?.public_repos ?? null,
       stars: own.reduce((total, repo) => total + repo.stargazers_count, 0),
       languages: topLanguages(own),
     },
-    live: liveRepos !== null,
+    live: raw.repos !== null,
   };
 }

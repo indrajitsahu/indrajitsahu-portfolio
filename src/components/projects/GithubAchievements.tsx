@@ -1,26 +1,15 @@
-import { Award, GitPullRequest, Star, Zap } from "lucide-react";
+import { Award } from "lucide-react";
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { Icon } from "@/components/ui/Icon";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import type { Accent } from "@/data/portfolio";
 import { accentFill, accentVar } from "@/lib/accent";
 import type { Achievement } from "@/lib/github";
-
-// Used when GitHub's own badge artwork is not available.
-const icons: Record<string, typeof Award> = {
-  "Pull Shark": GitPullRequest,
-  YOLO: Zap,
-  Starstruck: Star,
-};
-
-const accents: Accent[] = ["purple", "orange", "green", "red"];
 
 export function GithubAchievements({ achievements }: { achievements: Achievement[] }) {
   return (
     <ul aria-label="GitHub achievements" className="grid gap-3 @xl:grid-cols-3">
-      {achievements.map(({ name, tier, description, image, url }, i) => {
-        const Icon = icons[name] ?? Award;
-        const accent = accents[i % accents.length];
+      {achievements.map(({ name, tier, description, image, icon, accent, url }) => {
         return (
           <li key={name}>
             <SpotlightCard accent={accent} className="press-card group flex h-full items-start gap-3.5 p-4">
@@ -30,8 +19,10 @@ export function GithubAchievements({ achievements }: { achievements: Achievement
               >
                 {image ? (
                   <Image src={image} alt="" width={48} height={48} />
+                ) : icon ? (
+                  <Icon node={icon} className="size-5" />
                 ) : (
-                  <Icon aria-hidden className="size-5" />
+                  <Award aria-hidden className="size-5" />
                 )}
               </span>
               <div className="min-w-0">

@@ -1,16 +1,19 @@
 "use client";
 
 import type { CSSProperties, PointerEvent, ReactNode } from "react";
-import type { Accent } from "@/data/portfolio";
 import { accentVar } from "@/lib/accent";
+import type { ColorPreset } from "@/lib/content-schema";
 
 export function SpotlightCard({
   children,
   accent = "orange",
+  surface = "border-line bg-surface",
   className = "",
 }: {
   children: ReactNode;
-  accent?: Accent;
+  accent?: ColorPreset;
+  /** Border and background classes. */
+  surface?: string;
   className?: string;
 }) {
   function track(event: PointerEvent<HTMLDivElement>) {
@@ -23,7 +26,7 @@ export function SpotlightCard({
     <div
       onPointerMove={track}
       style={{ "--glow": accentVar[accent] } as CSSProperties}
-      className={`spotlight rounded-2xl border border-line bg-surface ${className}`}
+      className={`spotlight rounded-2xl border ${surface} ${className}`}
     >
       {children}
     </div>

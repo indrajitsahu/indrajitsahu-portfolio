@@ -2,8 +2,10 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Database, Mail, Puzzle, Server, Sparkles, Waves } from "lucide-react";
-import type { FeaturedProject } from "@/data/portfolio";
-import { accentFill } from "@/lib/accent";
+import Image from "next/image";
+import type { CSSProperties } from "react";
+import { accentFill, accentVar } from "@/lib/accent";
+import type { Row } from "@/lib/content-schema";
 
 const view = { once: true, amount: 0.4 };
 
@@ -188,17 +190,38 @@ function Agent() {
 
 const previews = { pipeline: Pipeline, modernize: Modernize, plugins: Plugins, agent: Agent };
 
-/** Illustrated, code-only mockup. Add a new one by extending `previews`. */
-export function ProjectPreview({ project }: { project: FeaturedProject }) {
-  const Preview = previews[project.preview];
+/** The uploaded cover, or an illustrated mockup. Add a mockup by extending `previews`. */
+export function ProjectPreview({ project }: { project: Row<"featured_projects"> }) {
+  const { cover_image_url, mockup_preset, color_preset, design_preset } = project;
+  if (cover_image_url) {
+    return (
+      <div className="relative h-full min-h-64 overflow-hidden rounded-xl bg-raised">
+        <Image
+          src={cover_image_url}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 560px, 100vw"
+          className="object-cover transition-transform duration-500 ease-out-expo group-hover/arrow:scale-[1.03]"
+        />
+      </div>
+    );
+  }
+  const Preview = previews[mockup_preset];
+  const panel =
+    design_preset === "glass"
+      ? "border border-line bg-raised bg-[radial-gradient(100%_80%_at_50%_100%,color-mix(in_srgb,var(--glow)_38%,transparent),transparent_75%)]"
+      : accentFill[color_preset];
+  // The plugin mockup is drawn for a white panel, the others for a black one.
+  const light = mockup_preset === "plugins";
   return (
     <div
       aria-hidden
-      className={`grid h-full min-h-64 place-items-center overflow-hidden rounded-xl p-4 sm:p-5 ${accentFill[project.accent]}`}
+      style={{ "--glow": accentVar[color_preset] } as CSSProperties}
+      className={`grid h-full min-h-64 place-items-center overflow-hidden rounded-xl p-4 sm:p-5 ${panel}`}
     >
       <div
         className={`w-full max-w-[25rem] rounded-2xl p-5 shadow-2xl shadow-black/40 transition-transform duration-500 ease-out-expo group-hover/arrow:-translate-y-1.5 ${
-          project.accent === "orange" ? "bg-white text-ink" : "bg-ink text-white"
+          light ? "bg-white text-ink" : "bg-ink text-white"
         }`}
       >
         <Preview />

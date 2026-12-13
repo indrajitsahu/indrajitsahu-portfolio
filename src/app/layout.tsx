@@ -5,8 +5,9 @@ import { PageTransition } from "@/components/PageTransition";
 import { Preloader } from "@/components/Preloader";
 import { TapBadge } from "@/components/TapBadge";
 import { MotionProvider } from "@/components/layout/MotionProvider";
-import { profile, site } from "@/data/portfolio";
+import { site } from "@/data/portfolio";
 import { getYearsOfExperience } from "@/lib/experience";
+import { getContent } from "@/lib/portfolio-loader";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -17,29 +18,33 @@ const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat
 const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat", preload: false });
 
 // A function, so the years of experience refresh with the page.
-export function generateMetadata(): Metadata {
-  const description = site.description(getYearsOfExperience());
+export async function generateMetadata(): Promise<Metadata> {
+  const profile = (await getContent()).site_profile;
+  const years = getYearsOfExperience(profile.experience_start_date);
+  const title = `${profile.name} | ${[profile.role, profile.focus].filter(Boolean).join(" - ")}`;
+  const description = `${profile.role} in ${profile.location} with ${years.toFixed(1)}+ years of experience. ${profile.bio}`;
   return {
     metadataBase: new URL(site.url),
-    title: site.title,
+    title,
     description,
     authors: [{ name: profile.name }],
     alternates: { canonical: "/" },
     openGraph: {
       type: "website",
       url: "/",
-      title: site.title,
+      title,
       description,
       siteName: profile.name,
       locale: "en_US",
     },
-    twitter: { card: "summary_large_image", title: site.title, description },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
 export const viewport: Viewport = { themeColor: "#050505" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { name } = (await getContent()).site_profile;
   return (
     <html
       lang="en"
@@ -52,7 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript>
           <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
         </noscript>
-        <Preloader name={profile.name} />
+        <Preloader name={name} />
         <MotionProvider>
           <PageTransition>{children}</PageTransition>
           <CustomCursor />

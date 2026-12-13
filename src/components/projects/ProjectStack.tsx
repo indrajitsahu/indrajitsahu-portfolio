@@ -2,11 +2,11 @@
 
 import { motion, useReducedMotion, useScroll, useTransform, type MotionStyle, type MotionValue } from "framer-motion";
 import { useRef, type FocusEvent } from "react";
-import type { FeaturedProject } from "@/data/portfolio";
+import type { Row } from "@/lib/content-schema";
 import { FeaturedCard } from "./FeaturedCard";
 
 interface CardProps {
-  project: FeaturedProject;
+  project: Row<"featured_projects">;
   index: number;
   total: number;
   progress: MotionValue<number>;
@@ -43,8 +43,8 @@ export function ProjectStack({
   projects,
   onOpen,
 }: {
-  projects: FeaturedProject[];
-  onOpen: (project: FeaturedProject) => void;
+  projects: Row<"featured_projects">[];
+  onOpen: (project: Row<"featured_projects">) => void;
 }) {
   const ref = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 88px", "end 88px"] });

@@ -12,7 +12,8 @@ import {
   Phone,
   X,
 } from "lucide-react";
-import type { Accent, SocialKind } from "@/data/portfolio";
+import type { SocialKind } from "@/data/portfolio";
+import type { ColorPreset } from "@/lib/content-schema";
 import { BrandIcon } from "./BrandIcons";
 
 const icons = {
@@ -32,7 +33,7 @@ const icons = {
 
 /** "hello" is the one type that shows text instead of an icon. */
 export type CursorType = keyof typeof icons | SocialKind | "hello";
-export type CursorColor = Accent | "white" | "dark";
+export type CursorColor = ColorPreset;
 
 export interface CursorTarget {
   type: CursorType;

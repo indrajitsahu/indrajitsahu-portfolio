@@ -3,35 +3,38 @@
 import { animate, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
 
-interface Props {
-  value: number;
-  decimals: number;
-  prefix: string;
-  suffix: string;
-}
-
-export function Counter({ value, decimals, prefix, suffix }: Props) {
+/** Counts up to the number inside texts such as "70%", "4.2+" or "$3,000". Other text just shows. */
+export function Counter({ text }: { text: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const reduced = useReducedMotion();
-  const format = (n: number) => `${prefix}${n.toFixed(decimals)}${suffix}`;
 
   useEffect(() => {
     const node = ref.current;
-    if (!inView || reduced || !node) return;
-    const controls = animate(0, value, {
+    const match = text.match(/^(\D*)(\d[\d,]*(?:\.(\d+))?)(.*)$/);
+    if (!inView || reduced || !node || !match) return;
+    const [, prefix, number, fraction = "", suffix] = match;
+    const format = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: fraction.length,
+      maximumFractionDigits: fraction.length,
+      useGrouping: number.includes(","),
+    });
+    const controls = animate(0, Number(number.replaceAll(",", "")), {
       duration: 1.6,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (n) => {
-        node.textContent = `${prefix}${n.toFixed(decimals)}${suffix}`;
+        node.textContent = `${prefix}${format.format(n)}${suffix}`;
+      },
+      onComplete: () => {
+        node.textContent = text;
       },
     });
     return () => controls.stop();
-  }, [inView, reduced, value, decimals, prefix, suffix]);
+  }, [inView, reduced, text]);
 
   return (
     <span ref={ref} className="tabular-nums">
-      {format(value)}
+      {text}
     </span>
   );
 }

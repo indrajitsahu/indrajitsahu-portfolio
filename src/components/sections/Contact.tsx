@@ -6,8 +6,9 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Button, tactile } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { SocialLinks } from "@/components/ui/SocialLinks";
-import { contact, profile } from "@/data/portfolio";
+import { SocialLinks, type Social } from "@/components/ui/SocialLinks";
+import { contact } from "@/data/portfolio";
+import type { Row } from "@/lib/content-schema";
 
 type Status = "idle" | "sending" | "sent" | "drafted" | "error";
 
@@ -16,13 +17,19 @@ const statusText: Record<Status, string> = {
   sending: "",
   sent: "Message sent. I'll get back to you soon.",
   drafted: "Your email app should open with the message filled in. Press send there to finish.",
-  error: `That didn't go through. Please email me at ${profile.email} instead.`,
+  error: "That didn't go through. Please use the email address above instead.",
 };
 
 const field =
   "w-full rounded-xl border border-line bg-page px-4 py-3 text-base text-white placeholder:text-muted/70 transition-colors hover:border-white/20 focus:border-orange focus:outline-none";
 
-export function Contact() {
+interface Props {
+  profile: Row<"site_profile">;
+  socials: Social[];
+  resume: { href: string; fileName: string };
+}
+
+export function Contact({ profile, socials, resume }: Props) {
   const [status, setStatus] = useState<Status>("idle");
   const [toast, setToast] = useState("");
 
@@ -75,7 +82,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="scroll-mt-24">
       <SectionHeading id="contact-title" lines={["LET'S WORK", "TOGETHER"]} />
       <Reveal>
-        <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted">{contact.intro}</p>
+        <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted">{profile.contact_intro}</p>
       </Reveal>
 
       <Reveal className="mt-8">
@@ -142,15 +149,15 @@ export function Contact() {
       </Reveal>
 
       <Reveal className="mt-6 flex flex-wrap items-center justify-between gap-4">
-        <SocialLinks theme="dark" />
+        <SocialLinks links={socials} theme="dark" />
         <div className="flex flex-wrap gap-3">
           <Button href={`tel:${profile.phone.replace(/\s/g, "")}`} variant="outline" cursor="call" cursorColor="white">
             <Phone aria-hidden className="size-4" />
             {profile.phone}
           </Button>
           <Button
-            href={profile.resume}
-            download={profile.resumeFileName}
+            href={resume.href}
+            download={resume.fileName}
             variant="light"
             arrow="down"
             cursor="download"

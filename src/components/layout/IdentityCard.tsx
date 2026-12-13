@@ -1,31 +1,35 @@
 import { Flame, MapPin } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
-import { SocialLinks } from "@/components/ui/SocialLinks";
+import { SocialLinks, type Social } from "@/components/ui/SocialLinks";
 import { StatusDot } from "@/components/ui/StatusDot";
-import { profile } from "@/data/portfolio";
+import type { Row } from "@/lib/content-schema";
 
-export function IdentityCard() {
+export function IdentityCard({
+  profile,
+  socials,
+  resume,
+}: {
+  profile: Row<"site_profile">;
+  socials: Social[];
+  resume: { href: string; fileName: string };
+}) {
   return (
     <aside
-      aria-label="About Indrajit"
+      aria-label={`About ${profile.name}`}
       className="relative mx-auto w-full max-w-[400px] overflow-hidden rounded-3xl bg-paper px-6 pt-6 pb-5 text-ink lg:max-w-none"
     >
-      {/*
-        PHOTO: replace the placeholder in three steps.
-        1. Save a portrait (about 720x860) as /public/images/profile.jpg
-        2. Set profile.photo to "/images/profile.jpg" in src/data/portfolio.ts
-        3. Done. next/image handles resizing and compression.
-      */}
       <div className="relative mx-auto aspect-[0.845] h-[clamp(130px,calc(100svh-500px),290px)] overflow-hidden rounded-2xl bg-orange">
-        <Image
-          src={profile.photo}
-          alt={profile.photoAlt}
-          fill
-          priority
-          sizes="245px"
-          className="object-cover"
-        />
+        {profile.profile_image_url && (
+          <Image
+            src={profile.profile_image_url}
+            alt={`Portrait of ${profile.name}`}
+            fill
+            priority
+            sizes="245px"
+            className="object-cover"
+          />
+        )}
       </div>
 
       <svg
@@ -70,18 +74,19 @@ export function IdentityCard() {
           <MapPin aria-hidden className="size-3.5" />
           {profile.location}
         </span>
-        <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 text-white">
-          <StatusDot />
-          {profile.status}
-        </span>
+        {profile.status_text && (
+          <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 text-white">
+            <StatusDot accent={profile.is_available ? "green" : "red"} pulse={profile.is_available} />
+            {profile.status_text}
+          </span>
+        )}
       </div>
 
-      <SocialLinks theme="light" className="mt-4 justify-center" />
+      <SocialLinks links={socials} theme="light" className="mt-4 justify-center" />
 
-      {/* Serves /public/resume.pdf. Replace that file to update the download. */}
       <Button
-        href={profile.resume}
-        download={profile.resumeFileName}
+        href={resume.href}
+        download={resume.fileName}
         variant="dark"
         arrow="down"
         cursor="download"
