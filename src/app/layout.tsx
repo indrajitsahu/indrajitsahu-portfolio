@@ -4,6 +4,7 @@ import { CustomCursor } from "@/components/CustomCursor";
 import { Preloader } from "@/components/Preloader";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { profile, site } from "@/data/portfolio";
+import { getYearsOfExperience } from "@/lib/experience";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -18,22 +19,26 @@ const flex = Roboto_Flex({
 });
 const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat", preload: false });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: site.title,
-  description: site.description,
-  authors: [{ name: profile.name }],
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
+// A function, so the years of experience refresh with the page.
+export function generateMetadata(): Metadata {
+  const description = site.description(getYearsOfExperience());
+  return {
+    metadataBase: new URL(site.url),
     title: site.title,
-    description: site.description,
-    siteName: profile.name,
-    locale: "en_US",
-  },
-  twitter: { card: "summary_large_image", title: site.title, description: site.description },
-};
+    description,
+    authors: [{ name: profile.name }],
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      url: "/",
+      title: site.title,
+      description,
+      siteName: profile.name,
+      locale: "en_US",
+    },
+    twitter: { card: "summary_large_image", title: site.title, description },
+  };
+}
 
 export const viewport: Viewport = { themeColor: "#050505" };
 

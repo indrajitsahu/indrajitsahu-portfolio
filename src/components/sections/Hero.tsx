@@ -37,7 +37,12 @@ const letter = {
   shown: { y: 0, transition: { type: "spring", stiffness: 190, damping: 24 } as const },
 };
 
-export function Hero() {
+export function Hero({ years }: { years: number }) {
+  const stats = [
+    { prefix: "", value: years, decimals: 1, suffix: "+", label: "Years experience" },
+    ...hero.stats,
+  ];
+
   return (
     <section id="home" aria-label="Introduction">
       <h1 className="display text-[clamp(3rem,16cqw,8rem)] leading-[0.95]">
@@ -70,10 +75,10 @@ export function Hero() {
       <Reveal onLoad delay={0.15}>
         <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted">{hero.summary}</p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Button href="#projects" arrow="right">
+          <Button href="#projects" arrow="right" cursor="View Projects">
             View projects
           </Button>
-          <Button href="#contact" variant="outline">
+          <Button href="#contact" variant="outline" cursor="Say Hello">
             Get in touch
           </Button>
         </div>
@@ -81,10 +86,10 @@ export function Hero() {
 
       <Reveal onLoad delay={0.25} className="mt-12">
         <dl className="grid grid-cols-3 gap-x-4 sm:flex sm:gap-x-[clamp(1.5rem,6cqw,3.5rem)]">
-          {hero.stats.map(({ label, ...stat }) => (
-            <div key={label} className="flex flex-col-reverse">
-              <dt className="mt-1 max-w-[8rem] text-sm leading-snug text-muted">{label}</dt>
-              <dd className="display text-[clamp(2rem,10cqw,4.5rem)] leading-none">
+          {stats.map(({ label, ...stat }) => (
+            <div key={label} className="flex flex-col">
+              <dt className="mt-1 max-w-[8rem] text-xs leading-snug font-medium text-muted uppercase">{label}</dt>
+              <dd className="display order-first text-[clamp(2rem,10cqw,4.5rem)] leading-none">
                 <Counter {...stat} />
               </dd>
             </div>
@@ -99,6 +104,7 @@ export function Hero() {
             <Reveal key={title} delay={(i % 2) * 0.08} className={bentoSpan[i]}>
               <motion.a
                 href={href}
+                data-cursor={href === "#projects" ? "View Projects" : "Explore"}
                 whileHover={{ y: -6 }}
                 whileTap={{ scale: 0.98, y: 0 }}
                 transition={{ type: "spring", stiffness: 450, damping: 25 }}

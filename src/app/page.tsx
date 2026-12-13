@@ -8,6 +8,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { profile, site, socials } from "@/data/portfolio";
+import { getYearsOfExperience } from "@/lib/experience";
 import { getRepos } from "@/lib/github";
 
 const personJsonLd = {
@@ -22,6 +23,7 @@ const personJsonLd = {
 
 export default async function Home() {
   const github = await getRepos();
+  const years = getYearsOfExperience();
 
   return (
     <>
@@ -43,9 +45,9 @@ export default async function Home() {
           </div>
         </div>
         <main className="@container min-w-0 space-y-28 sm:space-y-36">
-          <Hero />
+          <Hero years={years} />
           <Projects {...github} />
-          <Experience />
+          <Experience years={years} />
           <Skills />
           <Credentials />
           <Contact />

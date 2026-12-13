@@ -55,6 +55,9 @@ export interface Experience {
   stack: string[];
 }
 
+/** Years of experience count up from here automatically. See lib/experience.ts */
+export const experienceStartDate = "2022-10-01";
+
 export const site = {
   /** Set NEXT_PUBLIC_SITE_URL in Vercel once you have a custom domain. */
   url:
@@ -63,8 +66,8 @@ export const site = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
   title: "Indrajit Sahu | Software Engineer - .NET, Cloud & Agentic AI",
-  description:
-    "Software Engineer in Bangalore with 3.6+ years in C# and .NET Core: legacy modernization, high-performance APIs, Azure and Databricks pipelines, and agentic AI workflows.",
+  description: (years: number) =>
+    `Software Engineer in Bangalore with ${years.toFixed(1)}+ years in C# and .NET Core: legacy modernization, high-performance APIs, Azure and Databricks pipelines, and agentic AI workflows.`,
 };
 
 export const profile = {
@@ -77,8 +80,6 @@ export const profile = {
   email: "indrajit93388@gmail.com",
   phone: "+91 7064728030",
   status: "Open to opportunities",
-  /** Used in the Experience heading. Also update hero.stats and site.description. */
-  yearsOfExperience: "3.6",
   /**
    * Swap in your real photo: save it as /public/images/profile.jpg
    * (portrait, about 720x860) and set this to "/images/profile.jpg".
@@ -118,8 +119,8 @@ export const hero = {
   lines: ["SOFTWARE", "ENGINEER"] as [string, string],
   summary:
     "I build .NET Core backends and bring legacy enterprise systems up to date. I also move heavy data pipelines to the cloud and put agentic AI to work on the repetitive parts.",
+  /** The live years-of-experience counter is added in front of these. */
   stats: [
-    { prefix: "+", value: 3.6, decimals: 1, suffix: "", label: "Years of experience" },
     { prefix: "", value: 70, decimals: 0, suffix: "%", label: "Upgrade effort automated" },
     { prefix: "", value: 75, decimals: 0, suffix: "%", label: "Data pipeline speedup" },
   ],
@@ -257,11 +258,6 @@ export const githubSettings = {
   /** Repos shown before "Show all". */
   initialCount: 6,
 };
-
-export const experienceHeading: [string, string] = [
-  `${profile.yearsOfExperience}+ YEARS OF`,
-  "EXPERIENCE",
-];
 
 export const experience: Experience[] = [
   {

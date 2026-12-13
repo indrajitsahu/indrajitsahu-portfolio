@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { RichText } from "@/components/ui/RichText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { experience, experienceHeading, type Experience as Job } from "@/data/portfolio";
+import { experience, type Experience as Job } from "@/data/portfolio";
 import { accentVar } from "@/lib/accent";
 
 function JobCard({ job, defaultOpen, id }: { job: Job; defaultOpen: boolean; id: string }) {
@@ -20,6 +20,7 @@ function JobCard({ job, defaultOpen, id }: { job: Job; defaultOpen: boolean; id:
           type="button"
           aria-expanded={open}
           aria-controls={id}
+          data-cursor={open ? "Show Less" : "Show More"}
           onClick={() => setOpen(!open)}
           className="group flex w-full items-start justify-between gap-4 p-5 text-left outline-offset-[-3px] sm:p-6"
         >
@@ -98,10 +99,10 @@ function JobCard({ job, defaultOpen, id }: { job: Job; defaultOpen: boolean; id:
   );
 }
 
-export function Experience() {
+export function Experience({ years }: { years: number }) {
   return (
     <section id="experience" aria-labelledby="experience-title" className="scroll-mt-24">
-      <SectionHeading id="experience-title" lines={experienceHeading} />
+      <SectionHeading id="experience-title" lines={[`${years.toFixed(1)}+ YEARS OF`, "EXPERIENCE"]} />
       <ol className="relative mt-10 space-y-5 border-l border-dashed border-white/20 pl-5 sm:pl-8">
         {experience.map((job, i) => (
           <li key={job.company} className="relative">
