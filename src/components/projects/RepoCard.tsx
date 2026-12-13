@@ -25,6 +25,7 @@ export function RepoCard({ repo }: { repo: Repo }) {
             href={repo.url}
             target="_blank"
             rel="noreferrer"
+            data-cursor="GitHub ↗"
             className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-orange"
           >
             {repo.title}
@@ -58,6 +59,7 @@ export function RepoCard({ repo }: { repo: Repo }) {
             href={repo.demo}
             target="_blank"
             rel="noreferrer"
+            data-cursor="Live Demo"
             aria-label={`Live demo of ${repo.title}`}
             className="relative z-10 ml-auto rounded-full border border-line bg-raised px-3 py-1.5 font-semibold text-white tactile-dark transition hover:border-orange hover:text-orange active:scale-95"
           >

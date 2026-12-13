@@ -31,6 +31,8 @@ interface Props {
   href?: string;
   download?: string;
   external?: boolean;
+  /** Label the custom cursor shows on hover. */
+  cursor?: string;
   type?: "button" | "submit";
   disabled?: boolean;
   onClick?: () => void;
@@ -44,6 +46,7 @@ export function Button({
   href,
   download,
   external,
+  cursor,
   type = "button",
   disabled,
   onClick,
@@ -66,6 +69,7 @@ export function Button({
         href={href}
         download={download}
         onClick={onClick}
+        data-cursor={cursor}
         className={classes}
         {...(external && { target: "_blank", rel: "noreferrer" })}
       >
@@ -74,7 +78,14 @@ export function Button({
     );
   }
   return (
-    <motion.button {...tactile} type={type} disabled={disabled} onClick={onClick} className={classes}>
+    <motion.button
+      {...tactile}
+      type={type}
+      disabled={disabled}
+      onClick={onClick}
+      data-cursor={cursor}
+      className={classes}
+    >
       {content}
     </motion.button>
   );

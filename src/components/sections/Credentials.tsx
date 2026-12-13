@@ -40,6 +40,7 @@ export function Credentials() {
                       href={href}
                       target="_blank"
                       rel="noreferrer"
+                      data-cursor="View Certificate ↗"
                       className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-orange"
                     >
                       {title}

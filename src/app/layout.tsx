@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { CustomCursor } from "@/components/CustomCursor";
+import { Preloader } from "@/components/Preloader";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { profile, site } from "@/data/portfolio";
 import "./globals.css";
@@ -33,12 +35,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      // The preloader script sets data-intro on this element before hydration.
+      suppressHydrationWarning
     >
       <body className="font-sans">
         <noscript>
           <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
         </noscript>
-        <MotionProvider>{children}</MotionProvider>
+        <Preloader />
+        <MotionProvider>
+          {children}
+          <CustomCursor />
+        </MotionProvider>
       </body>
     </html>
   );

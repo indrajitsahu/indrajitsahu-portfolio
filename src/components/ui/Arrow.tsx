@@ -1,8 +1,8 @@
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight } from "lucide-react";
 
-export type ArrowKind = "diagonal" | "right" | "down";
+export type ArrowKind = "diagonal" | "right" | "down" | "up";
 
-const icons = { diagonal: ArrowUpRight, right: ArrowRight, down: ArrowDown };
+const icons = { diagonal: ArrowUpRight, right: ArrowRight, down: ArrowDown, up: ArrowUp };
 
 const motionClasses = {
   diagonal: {
@@ -12,6 +12,10 @@ const motionClasses = {
   right: {
     out: "group-hover/arrow:translate-x-full",
     in: "-translate-x-full group-hover/arrow:translate-x-0",
+  },
+  up: {
+    out: "group-hover/arrow:-translate-y-full",
+    in: "translate-y-full group-hover/arrow:translate-y-0",
   },
   down: {
     out: "group-hover/arrow:translate-y-full",

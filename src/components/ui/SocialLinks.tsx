@@ -19,7 +19,7 @@ export function SocialLinks({ theme, className = "" }: { theme: keyof typeof the
             {...tactile}
             href={href}
             aria-label={label}
-            title={label}
+            data-cursor={kind === "email" ? "Email" : `${label} ↗`}
             className={`grid size-11 place-items-center rounded-xl transition-colors ${themes[theme]}`}
             {...(kind !== "email" && { target: "_blank", rel: "noreferrer" })}
           >
