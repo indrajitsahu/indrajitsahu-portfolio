@@ -4,21 +4,28 @@ import { motion, useMotionValue } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import {
+  BadgeContent,
+  badgeColors,
+  badgeShape,
+  readCursorTarget,
+  type CursorTarget,
+} from "@/components/ui/CursorBadge";
 
 interface CursorState {
-  label: string;
-  /** Light surfaces get a dark pill. */
-  onLight: boolean;
+  target: CursorTarget | null;
+  /** Clickable, but without a badge of its own: the dot just grows. */
+  clickable: boolean;
   /** Text fields keep the native caret. */
   overField: boolean;
   /** An open modal dialog paints above the page, so the cursor has to live inside it. */
   host: Element;
 }
 
-/**
- * Inverting dot that grows into a labelled pill over any [data-cursor] element.
- * Mark light surfaces with [data-cursor-surface="light"].
- */
+const dot = { width: 12, height: 12, borderRadius: 24 };
+const grownDot = { width: 32, height: 32, borderRadius: 24 };
+
+/** Inverting dot that becomes a circular icon badge over [data-cursor-type] elements. */
 export function CustomCursor() {
   const disabled = usePathname().startsWith("/admin-indrajit");
   const x = useMotionValue(0);
@@ -46,8 +53,8 @@ export function CustomCursor() {
       move(event);
       root.classList.add("custom-cursor");
       setState({
-        label: target.closest("[data-cursor]")?.getAttribute("data-cursor") ?? "",
-        onLight: !!target.closest('[data-cursor-surface="light"]'),
+        target: readCursorTarget(target),
+        clickable: !!target.closest("a, button"),
         overField: !!target.closest("input, textarea, select"),
         host: target.closest("dialog") ?? document.body,
       });
@@ -65,37 +72,40 @@ export function CustomCursor() {
   }, [disabled, x, y]);
 
   if (!state || state.overField) return null;
-  const { label, onLight, host } = state;
+  const { target, clickable, host } = state;
+  const colors = badgeColors[target?.color ?? "white"];
 
   return createPortal(
     <motion.div
       aria-hidden
       data-custom-cursor
       style={{ x, y }}
-      className={`pointer-events-none fixed top-0 left-0 z-[100] ${label ? "" : "mix-blend-difference"}`}
+      className={`pointer-events-none fixed top-0 left-0 z-[100] ${target ? "" : "mix-blend-difference"}`}
     >
-      <div className="absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center">
+      <div className="absolute -translate-x-1/2 -translate-y-1/2">
         <motion.div
           initial={false}
           animate={{
-            width: label ? "auto" : 12,
-            height: label ? 36 : 12,
-            backgroundColor: label && onLight ? "#0a0a0a" : "#ffffff",
+            ...(target ? badgeShape(target.type) : clickable ? grownDot : dot),
+            backgroundColor: colors.fill,
           }}
-          transition={{ type: "spring", stiffness: 520, damping: 34 }}
-          className={`overflow-hidden rounded-full ${label ? "shadow-lg shadow-black/40" : ""}`}
+          transition={{
+            type: "spring",
+            stiffness: 480,
+            damping: 30,
+            backgroundColor: { duration: 0.18 },
+          }}
+          style={{ color: colors.ink, boxShadow: target ? `0 0 0 2px ${colors.ring}` : undefined }}
+          className="grid place-items-center overflow-hidden"
         >
-          {label && (
+          {target && (
             <motion.span
-              key={label}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.06, duration: 0.15 }}
-              className={`grid h-9 place-items-center px-4 text-[13px] font-semibold whitespace-nowrap ${
-                onLight ? "text-white" : "text-ink"
-              }`}
+              key={target.type}
+              initial={{ scale: 0.3, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 480, damping: 24 }}
             >
-              {label}
+              <BadgeContent type={target.type} />
             </motion.span>
           )}
         </motion.div>

@@ -71,7 +71,8 @@ export function ProjectDrawer({ project, onClose }: { project: FeaturedProject; 
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            data-cursor="Close"
+            data-cursor-type="close"
+            data-cursor-color="white"
             className="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-raised tactile-dark transition-colors hover:border-white/25"
           >
             <X aria-hidden className="size-5" />
@@ -133,7 +134,7 @@ export function ProjectDrawer({ project, onClose }: { project: FeaturedProject; 
         {(project.repo || project.demo) && (
           <div className="flex flex-wrap gap-3 pb-4">
             {project.repo && (
-              <Button href={project.repo} external arrow="diagonal" cursor="GitHub ↗">
+              <Button href={project.repo} external arrow="diagonal" cursor="github" cursorColor="orange">
                 View on GitHub
               </Button>
             )}
@@ -143,7 +144,8 @@ export function ProjectDrawer({ project, onClose }: { project: FeaturedProject; 
                 external
                 variant="outline"
                 arrow="diagonal"
-                cursor="Live Demo"
+                cursor="demo"
+                cursorColor="white"
               >
                 Live demo
               </Button>

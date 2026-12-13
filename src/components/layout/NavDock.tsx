@@ -49,9 +49,10 @@ export function NavDock() {
                 href={id === "home" ? "#top" : `#${id}`}
                 aria-label={label}
                 aria-current={isActive ? "true" : undefined}
-                whileTap={{ scale: 0.9 }}
+                whileTap={{ scale: 0.94, y: 2 }}
+                transition={{ type: "spring", stiffness: 500, damping: 20 }}
                 className={`group relative grid size-11 place-items-center rounded-xl transition-colors ${
-                  isActive ? "text-ink" : "text-white/80 hover:text-white"
+                  isActive ? "text-white" : "text-white/80 hover:text-white"
                 }`}
               >
                 {isActive && (

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Caveat, Inter, JetBrains_Mono, Plus_Jakarta_Sans, Roboto_Flex } from "next/font/google";
 import { CustomCursor } from "@/components/CustomCursor";
 import { Preloader } from "@/components/Preloader";
+import { TapBadge } from "@/components/TapBadge";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { profile, site } from "@/data/portfolio";
 import { getYearsOfExperience } from "@/lib/experience";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MotionProvider>
           {children}
           <CustomCursor />
+          <TapBadge />
         </MotionProvider>
       </body>
     </html>

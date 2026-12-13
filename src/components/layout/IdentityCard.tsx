@@ -9,7 +9,6 @@ export function IdentityCard() {
   return (
     <aside
       aria-label="About Indrajit"
-      data-cursor-surface="light"
       className="relative mx-auto w-full max-w-[400px] overflow-hidden rounded-3xl bg-paper px-6 pt-6 pb-5 text-ink lg:max-w-none"
     >
       {/*
@@ -85,7 +84,8 @@ export function IdentityCard() {
         download={profile.resumeFileName}
         variant="dark"
         arrow="down"
-        cursor="Download CV"
+        cursor="download"
+        cursorColor="orange"
         className="mt-4 w-full"
       >
         Download Resume

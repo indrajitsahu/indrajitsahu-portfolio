@@ -6,7 +6,7 @@ import { BrandIcon } from "./BrandIcons";
 import { tactile } from "./Button";
 
 const themes = {
-  light: "text-orange bg-black/5 hover:bg-orange hover:text-ink",
+  light: "text-orange bg-black/5 hover:bg-orange hover:text-white",
   dark: "text-white border border-line bg-raised tactile-dark hover:border-orange hover:text-orange",
 };
 
@@ -19,7 +19,8 @@ export function SocialLinks({ theme, className = "" }: { theme: keyof typeof the
             {...tactile}
             href={href}
             aria-label={label}
-            data-cursor={kind === "email" ? "Email" : `${label} ↗`}
+            data-cursor-type={kind}
+            data-cursor-color="orange"
             className={`grid size-11 place-items-center rounded-xl transition-colors ${themes[theme]}`}
             {...(kind !== "email" && { target: "_blank", rel: "noreferrer" })}
           >

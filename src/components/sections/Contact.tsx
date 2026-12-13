@@ -83,13 +83,14 @@ export function Contact() {
           {...tactile}
           type="button"
           onClick={copyEmail}
-          data-cursor="Copy Email"
+          data-cursor-type="copy"
+          data-cursor-color="orange"
           className="group flex w-full items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-4 text-left tactile-dark transition-colors hover:border-orange sm:p-5"
         >
           <span className="display min-w-0 text-[clamp(1.05rem,4.6cqw,1.9rem)] leading-tight font-bold break-all">
             {profile.email}
           </span>
-          <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-raised transition-colors group-hover:bg-orange group-hover:text-ink">
+          <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-raised transition-colors group-hover:bg-orange group-hover:text-white">
             {toast === "Copied!" ? (
               <Check aria-hidden className="size-5" />
             ) : (
@@ -121,7 +122,7 @@ export function Contact() {
             <textarea name="message" rows={5} required className={`${field} resize-y`} />
           </label>
           <div className="mt-5 flex flex-wrap items-center gap-4">
-            <Button type="submit" arrow="right" cursor="Send" disabled={status === "sending"}>
+            <Button type="submit" arrow="right" cursor="send" cursorColor="orange" disabled={status === "sending"}>
               {status === "sending" ? "Sending..." : "Send message"}
             </Button>
             <p role="status" className="min-w-0 flex-1 basis-56 text-sm leading-relaxed">
@@ -143,7 +144,7 @@ export function Contact() {
       <Reveal className="mt-6 flex flex-wrap items-center justify-between gap-4">
         <SocialLinks theme="dark" />
         <div className="flex flex-wrap gap-3">
-          <Button href={`tel:${profile.phone.replace(/\s/g, "")}`} variant="outline" cursor="Call">
+          <Button href={`tel:${profile.phone.replace(/\s/g, "")}`} variant="outline" cursor="call" cursorColor="white">
             <Phone aria-hidden className="size-4" />
             {profile.phone}
           </Button>
@@ -152,7 +153,8 @@ export function Contact() {
             download={profile.resumeFileName}
             variant="light"
             arrow="down"
-            cursor="Download CV"
+            cursor="download"
+            cursorColor="orange"
           >
             Resume
           </Button>

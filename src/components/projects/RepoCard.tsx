@@ -3,29 +3,20 @@
 import { Star } from "lucide-react";
 import { Arrow } from "@/components/ui/Arrow";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { languageColors } from "@/lib/accent";
 import type { Repo } from "@/lib/github";
-
-// GitHub's own language colors.
-const languageColors: Record<string, string> = {
-  TypeScript: "#3178c6",
-  JavaScript: "#f1e05a",
-  HTML: "#e34c26",
-  CSS: "#663399",
-  Python: "#3572a5",
-  Java: "#b07219",
-  "C#": "#178600",
-};
 
 export function RepoCard({ repo }: { repo: Repo }) {
   return (
-    <SpotlightCard accent="purple" className="group/arrow flex h-full flex-col p-5">
+    <SpotlightCard accent="purple" className="press-card group/arrow flex h-full flex-col p-5">
       <div className="flex items-start justify-between gap-3">
         <h4 className="display text-lg leading-snug font-bold tracking-[-0.02em]">
           <a
             href={repo.url}
             target="_blank"
             rel="noreferrer"
-            data-cursor="GitHub ↗"
+            data-cursor-type="github"
+            data-cursor-color="purple"
             className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-orange"
           >
             {repo.title}
@@ -59,7 +50,8 @@ export function RepoCard({ repo }: { repo: Repo }) {
             href={repo.demo}
             target="_blank"
             rel="noreferrer"
-            data-cursor="Live Demo"
+            data-cursor-type="demo"
+            data-cursor-color="orange"
             aria-label={`Live demo of ${repo.title}`}
             className="relative z-10 ml-auto rounded-full border border-line bg-raised px-3 py-1.5 font-semibold text-white tactile-dark transition hover:border-orange hover:text-orange active:scale-95"
           >

@@ -51,7 +51,8 @@ export function Footer() {
         <Button
           variant="outline"
           arrow="up"
-          cursor="Top ↑"
+          cursor="top"
+          cursorColor="white"
           className="pointer-events-auto relative z-30"
           onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" })}
         >

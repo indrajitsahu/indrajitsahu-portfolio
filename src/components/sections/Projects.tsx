@@ -70,7 +70,8 @@ export function Projects({ repos, live }: RepoResult) {
               <motion.button
                 key={id}
                 type="button"
-                whileTap={{ scale: 0.96, y: 1 }}
+                whileTap={{ scale: 0.94, y: 2 }}
+                transition={{ type: "spring", stiffness: 500, damping: 20 }}
                 aria-pressed={active}
                 onClick={() => {
                   setFilter(id);
@@ -144,7 +145,8 @@ export function Projects({ repos, live }: RepoResult) {
               variant="outline"
               href={`https://github.com/${githubSettings.username}`}
               external
-              cursor="GitHub ↗"
+              cursor="github"
+              cursorColor="purple"
               arrow="diagonal"
             >
               GitHub profile

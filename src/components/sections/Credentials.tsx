@@ -29,7 +29,7 @@ export function Credentials() {
             <Reveal delay={(i % 2) * 0.08} className="h-full">
               <SpotlightCard
                 accent="orange"
-                className="group/arrow flex h-full items-start justify-between gap-4 p-5 transition-transform active:scale-[0.98]"
+                className="press-card group/arrow flex h-full items-start justify-between gap-4 p-5"
               >
                 <div>
                   <p className="w-fit rounded-full border border-line bg-raised px-2.5 py-1 text-xs text-muted">
@@ -40,7 +40,8 @@ export function Credentials() {
                       href={href}
                       target="_blank"
                       rel="noreferrer"
-                      data-cursor="View Certificate ↗"
+                      data-cursor-type="certificate"
+                      data-cursor-color="orange"
                       className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-orange"
                     >
                       {title}

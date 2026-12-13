@@ -121,10 +121,10 @@ function Plugins() {
   const plugins = ["Region tax rules", "Client rules", "Regression tests"];
   return (
     <div className="grid grid-cols-[0.8fr_1fr] items-stretch gap-3">
-      <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-line bg-raised p-4 text-center">
+      <div className="flex flex-col items-center justify-center gap-2 rounded-xl bg-neutral-100 p-4 text-center">
         <Server className="size-6 text-orange" />
         <span className="text-sm font-semibold">Core product</span>
-        <span className="text-[11px] text-muted">stays untouched</span>
+        <span className="text-[11px] text-neutral-600">stays untouched</span>
       </div>
       <div className="space-y-2.5">
         {plugins.map((label, i) => (
@@ -134,7 +134,7 @@ function Plugins() {
             whileInView={{ x: 0, opacity: 1 }}
             viewport={view}
             transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.2 + i * 0.14 }}
-            className="relative flex items-center gap-2 rounded-xl bg-orange px-3 py-2.5 text-xs font-semibold text-ink before:absolute before:top-1/2 before:-left-3 before:h-2 before:w-3 before:-translate-y-1/2 before:bg-orange"
+            className="relative flex items-center gap-2 rounded-xl bg-orange px-3 py-2.5 text-xs font-semibold text-white before:absolute before:top-1/2 before:-left-3 before:h-2 before:w-3 before:-translate-y-1/2 before:bg-orange"
           >
             <Puzzle className="size-4 shrink-0" />
             {label}
@@ -196,7 +196,11 @@ export function ProjectPreview({ project }: { project: FeaturedProject }) {
       aria-hidden
       className={`grid h-full min-h-64 place-items-center overflow-hidden rounded-xl p-4 sm:p-5 ${accentFill[project.accent]}`}
     >
-      <div className="w-full max-w-[25rem] rounded-2xl bg-ink p-5 text-white shadow-2xl shadow-black/40 transition-transform duration-500 ease-out-expo group-hover/arrow:-translate-y-1.5">
+      <div
+        className={`w-full max-w-[25rem] rounded-2xl p-5 shadow-2xl shadow-black/40 transition-transform duration-500 ease-out-expo group-hover/arrow:-translate-y-1.5 ${
+          project.accent === "orange" ? "bg-white text-ink" : "bg-ink text-white"
+        }`}
+      >
         <Preview />
       </div>
     </div>

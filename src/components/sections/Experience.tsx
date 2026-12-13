@@ -20,7 +20,8 @@ function JobCard({ job, defaultOpen, id }: { job: Job; defaultOpen: boolean; id:
           type="button"
           aria-expanded={open}
           aria-controls={id}
-          data-cursor={open ? "Show Less" : "Show More"}
+          data-cursor-type="toggle"
+          data-cursor-color={job.accent}
           onClick={() => setOpen(!open)}
           className="group flex w-full items-start justify-between gap-4 p-5 text-left outline-offset-[-3px] sm:p-6"
         >
@@ -38,7 +39,7 @@ function JobCard({ job, defaultOpen, id }: { job: Job; defaultOpen: boolean; id:
             aria-hidden
             animate={{ rotate: open ? 45 : 0 }}
             transition={{ type: "spring", stiffness: 450, damping: 25 }}
-            className="grid size-10 shrink-0 place-items-center rounded-full border border-line bg-raised tactile-dark transition-colors group-hover:bg-orange group-hover:text-ink"
+            className="grid size-10 shrink-0 place-items-center rounded-full border border-line bg-raised tactile-dark transition-colors group-hover:bg-orange group-hover:text-white"
           >
             <Plus className="size-5" />
           </motion.span>

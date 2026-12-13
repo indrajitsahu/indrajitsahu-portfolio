@@ -18,7 +18,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export function FeaturedCard({ project, index, total, onOpen }: Props) {
   const [metric] = project.metrics;
   return (
-    <SpotlightCard accent={project.accent} className="group/arrow h-full p-2">
+    <SpotlightCard accent={project.accent} className="press-card group/arrow h-full p-2">
       <div className="grid h-full gap-2 @2xl:grid-cols-[2fr_3fr]">
         <div className="flex min-w-0 flex-col p-4 sm:p-5">
           <div className="flex items-center justify-between gap-3">
@@ -53,11 +53,12 @@ export function FeaturedCard({ project, index, total, onOpen }: Props) {
               type="button"
               aria-haspopup="dialog"
               aria-label={`View case: ${project.title}`}
-              data-cursor="View Case ↗"
+              data-cursor-type="project"
+              data-cursor-color={project.accent}
               onClick={onOpen}
               className="shrink-0 after:absolute after:inset-0 after:z-10 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-orange"
             >
-              <span className="tactile flex h-11 items-center gap-2 rounded-full bg-white pr-1.5 pl-4 text-sm font-semibold text-ink transition-transform duration-300 ease-out-expo group-active/arrow:scale-95">
+              <span className="tactile flex h-11 items-center gap-2 rounded-full bg-white pr-1.5 pl-4 text-sm font-semibold text-ink">
                 View Case
                 <Arrow className="size-8 rounded-full bg-ink text-white" />
               </span>

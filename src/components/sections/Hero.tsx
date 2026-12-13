@@ -75,10 +75,10 @@ export function Hero({ years }: { years: number }) {
       <Reveal onLoad delay={0.15}>
         <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted">{hero.summary}</p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Button href="#projects" arrow="right" cursor="View Projects">
+          <Button href="#projects" arrow="right" cursor="project" cursorColor="orange">
             View projects
           </Button>
-          <Button href="#contact" variant="outline" cursor="Say Hello">
+          <Button href="#contact" variant="outline" cursor="hello" cursorColor="white">
             Get in touch
           </Button>
         </div>
@@ -104,10 +104,11 @@ export function Hero({ years }: { years: number }) {
             <Reveal key={title} delay={(i % 2) * 0.08} className={bentoSpan[i]}>
               <motion.a
                 href={href}
-                data-cursor={href === "#projects" ? "View Projects" : "Explore"}
+                data-cursor-type={href === "#projects" ? "project" : "explore"}
+                data-cursor-color={accent}
                 whileHover={{ y: -6 }}
-                whileTap={{ scale: 0.98, y: 0 }}
-                transition={{ type: "spring", stiffness: 450, damping: 25 }}
+                whileTap={{ scale: 0.97, y: 2 }}
+                transition={{ type: "spring", stiffness: 500, damping: 20 }}
                 className={`group/arrow relative flex h-60 flex-col justify-between overflow-hidden rounded-2xl p-5 ${accentFill[accent]}`}
               >
                 <svg

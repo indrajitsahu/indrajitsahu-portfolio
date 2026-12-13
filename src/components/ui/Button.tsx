@@ -3,20 +3,21 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { Arrow, type ArrowKind } from "./Arrow";
+import type { CursorColor, CursorType } from "./CursorBadge";
 
-const spring = { type: "spring", stiffness: 450, damping: 25 } as const;
+const spring = { type: "spring", stiffness: 500, damping: 20 } as const;
 
-/** Shared spring press/hover feel. */
+/** Shared keycap feel: crisp press, snappy pop on release. */
 export const tactile = {
   whileHover: { y: -2 },
-  whileTap: { scale: 0.96, y: 1 },
+  whileTap: { scale: 0.94, y: 2 },
   transition: spring,
 };
 
 const variants = {
-  primary: { button: "bg-orange text-ink tactile", badge: "bg-ink text-orange" },
+  primary: { button: "bg-orange text-white tactile", badge: "bg-white text-orange" },
   light: { button: "bg-white text-ink tactile", badge: "bg-ink text-white" },
-  dark: { button: "bg-ink text-white tactile-dark", badge: "bg-orange text-ink" },
+  dark: { button: "bg-ink text-white tactile-dark", badge: "bg-orange text-white" },
   outline: {
     button: "bg-raised text-white border border-line tactile-dark hover:border-white/25",
     badge: "bg-white/10 text-white",
@@ -31,8 +32,9 @@ interface Props {
   href?: string;
   download?: string;
   external?: boolean;
-  /** Label the custom cursor shows on hover. */
-  cursor?: string;
+  /** Badge shown on hover (desktop) and tap (touch). */
+  cursor?: CursorType;
+  cursorColor?: CursorColor;
   type?: "button" | "submit";
   disabled?: boolean;
   onClick?: () => void;
@@ -47,6 +49,7 @@ export function Button({
   download,
   external,
   cursor,
+  cursorColor,
   type = "button",
   disabled,
   onClick,
@@ -69,7 +72,8 @@ export function Button({
         href={href}
         download={download}
         onClick={onClick}
-        data-cursor={cursor}
+        data-cursor-type={cursor}
+        data-cursor-color={cursorColor}
         className={classes}
         {...(external && { target: "_blank", rel: "noreferrer" })}
       >
@@ -83,7 +87,8 @@ export function Button({
       type={type}
       disabled={disabled}
       onClick={onClick}
-      data-cursor={cursor}
+      data-cursor-type={cursor}
+      data-cursor-color={cursorColor}
       className={classes}
     >
       {content}
