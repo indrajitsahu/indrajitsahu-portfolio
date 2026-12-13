@@ -9,7 +9,7 @@ import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { profile, site, socials } from "@/data/portfolio";
 import { getYearsOfExperience } from "@/lib/experience";
-import { getRepos } from "@/lib/github";
+import { getGitHubData } from "@/lib/github";
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -22,7 +22,7 @@ const personJsonLd = {
 };
 
 export default async function Home() {
-  const github = await getRepos();
+  const github = await getGitHubData();
   const years = getYearsOfExperience();
 
   return (

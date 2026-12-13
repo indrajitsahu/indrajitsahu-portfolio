@@ -19,16 +19,16 @@ All content lives in `src/data/portfolio.ts`.
 | Resume | Replace `public/resume.pdf` |
 | Social links | `socials` |
 | Years of experience | Automatic, counted from `experienceStartDate` |
-| GitHub achievements | `githubAchievements` |
+| GitHub achievements | Automatic; `githubAchievements` is the fallback, `achievementDescriptions` the text |
 | Footer note | `footer.doodle` |
-| Cursor label | `data-cursor="..."` on an element, or the `cursor` prop on `Button` |
+| Cursor / tap badge | `data-cursor-type` + `data-cursor-color` on an element, or `cursor` + `cursorColor` on `Button`. Types live in `src/components/ui/CursorBadge.tsx` |
 | Featured project | Add to `featuredProjects` (previews live in `src/components/projects/ProjectPreview.tsx`) |
-| Hidden GitHub repos | `githubSettings.exclude` |
+| GitHub overrides | `githubSettings`: `hidden`, `pinned`, `descriptions` |
 | Contact form | Set `contact.formEndpoint` to a Formspree URL to send directly instead of via mailto |
 
 ## GitHub sync
 
-`src/lib/github.ts` fetches public repos server-side and refreshes hourly (ISR). Forks, empty repos and repos without a description are skipped. If GitHub is unreachable, `src/data/github-snapshot.json` is shown instead.
+`src/lib/github.ts` refreshes hourly (ISR): public repos, profile stats, and achievements read from the public achievements page. Forks, archived and empty repos are skipped. Each source falls back on its own, to `src/data/github-snapshot.json` for repos and `githubAchievements` for badges.
 
 ## Environment variables (optional)
 

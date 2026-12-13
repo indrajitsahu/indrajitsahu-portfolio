@@ -284,44 +284,38 @@ export const featuredProjects: FeaturedProject[] = [
 
 export const githubSettings = {
   username: "indrajitsahu",
-  /** Repos to hide: profile/meta repos, this site, and ones already featured above. */
-  exclude: ["indrajitsahu", "indrajitsahu-portfolio", "ReMailer-B2C-MCP-Server"],
+  /**
+   * Overrides layered on top of the live GitHub data. Use exact repo names.
+   * hidden: profile/meta repos, this site, and ones already featured above.
+   */
+  hidden: ["indrajitsahu", "indrajitsahu-portfolio", "ReMailer-B2C-MCP-Server"],
+  /** Shown first, in this order. The rest sort by last update. */
+  pinned: [] as string[],
+  /** Repo name to description, replacing the one on GitHub. */
+  descriptions: {} as Record<string, string>,
   /** Hosts whose demos no longer work (Heroku ended its free tier), so no dead links. */
   deadDemoHosts: ["herokuapp.com"],
   /** Repos shown before "Show all". */
   initialCount: 6,
 };
 
-/** Badges shown above the repos. Earned ones are listed at github.com/<username>?tab=achievements */
-export const githubAchievements: {
-  name: string;
-  tier: string;
-  description: string;
-  icon: "pull-request" | "zap" | "star";
-  accent: Accent;
-}[] = [
-  {
-    name: "Pull Shark",
-    tier: "Tier 1",
-    description: "Opened pull requests that were merged.",
-    icon: "pull-request",
-    accent: "purple",
-  },
-  {
-    name: "YOLO",
-    tier: "Earned",
-    description: "Merged a pull request without a review.",
-    icon: "zap",
-    accent: "orange",
-  },
-  {
-    name: "Starstruck",
-    tier: "Tier 1",
-    description: "Created a repository that earned 16 stars.",
-    icon: "star",
-    accent: "green",
-  },
+/** Shown only if the live achievements page cannot be read. Tier is "", "x2", "x3" or "x4". */
+export const githubAchievements = [
+  { name: "Starstruck", tier: "" },
+  { name: "Pull Shark", tier: "" },
+  { name: "YOLO", tier: "" },
 ];
+
+/** GitHub's page has no descriptions, so they are matched by badge name. */
+export const achievementDescriptions: Record<string, string> = {
+  Starstruck: "Created a repository that earned 16 stars or more.",
+  "Pull Shark": "Opened pull requests that were merged.",
+  YOLO: "Merged a pull request without a review.",
+  Quickdraw: "Closed an issue or pull request within 5 minutes.",
+  "Pair Extraordinaire": "Coauthored commits on a merged pull request.",
+  "Galaxy Brain": "Answered discussions with accepted answers.",
+  "Public Sponsor": "Sponsors open source work on GitHub.",
+};
 
 export const experience: Experience[] = [
   {

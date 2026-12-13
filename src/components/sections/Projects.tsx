@@ -5,13 +5,14 @@ import { useState } from "react";
 import { GithubAchievements } from "@/components/projects/GithubAchievements";
 import { ProjectDrawer } from "@/components/projects/ProjectDrawer";
 import { ProjectStack } from "@/components/projects/ProjectStack";
+import { GithubProfile } from "@/components/projects/GithubProfile";
 import { RepoCard } from "@/components/projects/RepoCard";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusDot } from "@/components/ui/StatusDot";
 import { featuredProjects, githubSettings, type FeaturedProject } from "@/data/portfolio";
-import type { RepoResult } from "@/lib/github";
+import type { GitHubData } from "@/lib/github";
 
 const filters = [
   { id: "all", label: "All" },
@@ -32,7 +33,7 @@ const item = {
   transition: { type: "spring", stiffness: 260, damping: 30 },
 } as const;
 
-export function Projects({ repos, live }: RepoResult) {
+export function Projects({ repos, live, achievements, profile }: GitHubData) {
   const [filter, setFilter] = useState<Filter>("all");
   const [showAll, setShowAll] = useState(false);
   const [open, setOpen] = useState<FeaturedProject | null>(null);
@@ -122,8 +123,9 @@ export function Projects({ repos, live }: RepoResult) {
             </p>
           </div>
           {filter !== "ai-fullstack" && filter !== "backend-cloud" && (
-            <div className="mb-5">
-              <GithubAchievements />
+            <div className="mb-5 space-y-3">
+              <GithubProfile profile={profile} />
+              <GithubAchievements achievements={achievements} />
             </div>
           )}
           <div className="relative grid gap-4 sm:grid-cols-2">
