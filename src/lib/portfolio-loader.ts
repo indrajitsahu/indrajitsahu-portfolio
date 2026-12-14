@@ -14,6 +14,9 @@ const listTables = Object.keys(defaultContent).filter(
   (table) => table !== "site_profile",
 ) as ListTable[];
 
+/** The first seed.sql saved this path, so databases set up with it still point here. */
+const OLD_PLACEHOLDER = "/images/profile-placeholder.svg";
+
 /** Every table in display order, or null before seed.sql has run. The admin also gets hidden rows. */
 export async function readContent(supabase: SupabaseClient): Promise<Content | null> {
   const [profile, ...lists] = await Promise.all([
@@ -23,6 +26,9 @@ export async function readContent(supabase: SupabaseClient): Promise<Content | n
   const failed = [profile, ...lists].find((result) => result.error);
   if (failed) throw new Error(`Supabase: ${failed.error!.message}`);
   if (!profile.data) return null;
+  if (profile.data.profile_image_url === OLD_PLACEHOLDER) {
+    profile.data.profile_image_url = defaultContent.site_profile.profile_image_url;
+  }
   return {
     site_profile: profile.data,
     ...Object.fromEntries(listTables.map((table, i) => [table, lists[i].data])),
