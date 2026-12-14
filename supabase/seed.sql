@@ -18,7 +18,7 @@ values
     'Open to opportunities',
     true,
     '2022-10-01',
-    '/images/profile-placeholder.svg',
+    '/images/profile.png',
     '/resume.pdf',
     'Hiring for a .NET, cloud or AI role, or have a legacy system that needs a second life? Send me a note.',
     'crafted with ♥ & caffeine',

@@ -19,7 +19,7 @@ Adding a field takes four edits: `supabase/schema.sql`, `src/lib/content-schema.
 
 | To change | Do this |
 | --- | --- |
-| Photo | Save it as `public/images/profile.jpg`, set `profile.photo` to `/images/profile.jpg` |
+| Photo | Replace `public/images/profile.png` with a transparent cutout, or change `profile.photo` |
 | Resume | Replace `public/resume.pdf` |
 | Social links | `socials` |
 | Years of experience | Automatic, counted from `experienceStartDate` |

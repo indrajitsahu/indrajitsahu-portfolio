@@ -88,10 +88,10 @@ export const profile = {
   phone: "+91 7064728030",
   status: "Open to opportunities",
   /**
-   * Swap in your real photo: save it as /public/images/profile.jpg
-   * (portrait, about 720x860) and set this to "/images/profile.jpg".
+   * A transparent PNG cutout, head and shoulders, roughly square, filling the frame
+   * from hair to bottom edge. The card puts it over an orange circle.
    */
-  photo: "/images/profile-placeholder.svg",
+  photo: "/images/profile.png",
   photoAlt: "Portrait of Indrajit Sahu",
   /** Served from /public/resume.pdf */
   resume: "/resume.pdf",

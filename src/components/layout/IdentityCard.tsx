@@ -17,6 +17,11 @@ const card = {
   hidden: rise.hidden,
   shown: { ...rise.shown, transition: { ...rise.shown.transition, delayChildren: 0.12, staggerChildren: 0.07 } },
 };
+const spring = { type: "spring", stiffness: 300, damping: 18 } as const;
+const portrait = {
+  shown: { scale: 1, transition: spring },
+  hover: { scale: 1.04, transition: spring },
+};
 
 /** Compact and horizontal on phones and tablets, a tall portrait card from lg up. */
 export function IdentityCard({
@@ -42,18 +47,27 @@ export function IdentityCard({
         <motion.div
           data-reveal
           variants={rise}
-          className="relative aspect-square w-26 shrink-0 overflow-hidden rounded-2xl bg-orange lg:mx-auto lg:aspect-[0.845] lg:h-[clamp(130px,calc(100svh-500px),290px)] lg:w-auto"
+          whileHover="hover"
+          className="relative z-10 aspect-square w-26 shrink-0 lg:mx-auto lg:aspect-[0.845] lg:h-[clamp(130px,calc(100svh-500px),290px)] lg:w-auto"
         >
-          {profile.profile_image_url && (
-            <Image
-              src={profile.profile_image_url}
-              alt={`Portrait of ${profile.name}`}
-              fill
-              priority
-              sizes="(min-width: 1024px) 245px, 104px"
-              className="object-cover"
-            />
-          )}
+          <div className="absolute bottom-0 left-1/2 aspect-square w-[92%] -translate-x-1/2 lg:w-full">
+            <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_30%,#ff6e2e,#ff5e1a_45%,#e64d0a)] shadow-[0_8px_20px_-8px_rgba(230,77,10,0.5)]" />
+            {/* Taller than the circle and round only at the bottom: shoulders follow the curve, the head pops out. */}
+            {profile.profile_image_url && (
+              <div className="absolute inset-x-0 bottom-0 h-[125%] overflow-hidden rounded-b-full">
+                <motion.div variants={portrait} className="absolute bottom-0 -left-[4%] aspect-square w-[108%] origin-bottom">
+                  <Image
+                    src={profile.profile_image_url}
+                    alt={`Portrait of ${profile.name}`}
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 265px, 104px"
+                    className="object-contain object-bottom drop-shadow-[0_3px_5px_rgba(0,0,0,0.25)]"
+                  />
+                </motion.div>
+              </div>
+            )}
+          </div>
         </motion.div>
 
         <svg
