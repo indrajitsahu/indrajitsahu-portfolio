@@ -59,6 +59,45 @@
   button {
     touch-action: manipulation;
   }
+
+  /* Slim scrollbar for the page and every scrolling box. Touch devices keep their native one. */
+  @media (pointer: fine) {
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background: #050505;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      border: 1px solid #050505;
+      border-radius: 9999px;
+      background: #26262e;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff5e1a;
+    }
+
+    ::-webkit-scrollbar-thumb:active {
+      background: #ff6e2e;
+    }
+
+    ::-webkit-scrollbar-button {
+      display: none;
+    }
+
+    /* Firefox only: in Chrome these properties would switch off the rules above. */
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: #26262e #050505;
+      }
+    }
+  }
 }
 
 @utility display {
