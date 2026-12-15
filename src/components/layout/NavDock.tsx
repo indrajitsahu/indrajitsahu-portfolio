@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Award, Briefcase, Folder, House, Mail, Wrench } from "lucide-react";
 import { useEffect, useState } from "react";
 import { navItems, type SectionId } from "@/data/portfolio";
+import { scrollToTop } from "@/lib/scroll-to-top";
 
 const icons: Record<SectionId, typeof House> = {
   home: House,
@@ -45,8 +46,16 @@ export function NavDock() {
           return (
             <li key={id}>
               <motion.a
-                // "#top" scrolls past the identity card on mobile, where it sits above #home.
+                // The identity card sits above #home on mobile, so Home goes to the very top instead.
                 href={id === "home" ? "#top" : `#${id}`}
+                onClick={
+                  id === "home"
+                    ? (event) => {
+                        event.preventDefault();
+                        scrollToTop();
+                      }
+                    : undefined
+                }
                 aria-label={label}
                 aria-current={isActive ? "true" : undefined}
                 whileTap={{ scale: 0.94, y: 2 }}

@@ -31,8 +31,13 @@ const icons = {
   close: X,
 };
 
-/** "hello" is the one type that shows text instead of an icon. */
-export type CursorType = keyof typeof icons | SocialKind | "hello";
+/** These types show text instead of an icon. */
+const labels = {
+  hello: { text: "Say hello", width: 92 },
+  up: { text: "Go up", width: 72 },
+};
+
+export type CursorType = keyof typeof icons | keyof typeof labels | SocialKind;
 export type CursorColor = ColorPreset;
 
 export interface CursorTarget {
@@ -51,7 +56,7 @@ export const badgeColors: Record<CursorColor, { fill: string; ink: string; ring:
 };
 
 export const badgeShape = (type: CursorType) => ({
-  width: type === "hello" ? 92 : 48,
+  width: type in labels ? labels[type as keyof typeof labels].width : 48,
   height: 48,
   borderRadius: 24,
 });
@@ -67,8 +72,9 @@ export function readCursorTarget(element: Element): CursorTarget | null {
 }
 
 export function BadgeContent({ type }: { type: CursorType }) {
-  if (type === "hello") {
-    return <span className="text-[13px] font-semibold whitespace-nowrap">Say hello</span>;
+  if (type in labels) {
+    const { text } = labels[type as keyof typeof labels];
+    return <span className="text-[13px] font-semibold whitespace-nowrap">{text}</span>;
   }
   if (type in icons) {
     const Icon = icons[type as keyof typeof icons];
